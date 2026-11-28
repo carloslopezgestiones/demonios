@@ -5,49 +5,50 @@
 }
 
 html, body {
-  height: 100%;
-  background: #0b0708;
-  color: #e9dcc4;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  width: 100vw;
+  height: 100dvh;
   overflow: hidden;
+  background-color: #0b0708;
+  background-image:
+    linear-gradient(45deg, #100a0c 25%, transparent 25%),
+    linear-gradient(-45deg, #100a0c 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #100a0c 75%),
+    linear-gradient(-45deg, transparent 75%, #100a0c 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.wrap {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 16px;
+.stage {
+  width: 100vw;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding:
+    max(6px, env(safe-area-inset-top))
+    max(6px, env(safe-area-inset-right))
+    max(6px, env(safe-area-inset-bottom))
+    max(6px, env(safe-area-inset-left));
 }
 
 canvas#game {
-  width: min(96vw, calc(88vh * 16 / 9));
+  width: min(calc(100vw - 12px), calc((100dvh - 12px) * 16 / 9));
+  height: min(calc(100dvh - 12px), calc((100vw - 12px) * 9 / 16));
+  max-width: 100%;
+  max-height: 100%;
   aspect-ratio: 16 / 9;
   background: #171012;
-  border: 2px solid #3c2628;
-  box-shadow: 0 0 40px rgba(180, 35, 25, 0.22);
+  box-shadow:
+    0 0 0 2px #3c2628,
+    0 0 0 4px #140b0d,
+    0 0 40px rgba(180, 35, 25, 0.25);
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   display: block;
-}
-
-.hint {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  font-size: 13px;
-  color: #a8998a;
-}
-
-kbd {
-  background: #231819;
-  border: 1px solid #4d3536;
-  border-radius: 3px;
-  padding: 1px 5px;
-  color: #f3e6cf;
-  font-family: inherit;
-  font-size: 12px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
