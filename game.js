@@ -2,15 +2,17 @@
 
 (() => {
   const canvas = document.getElementById('game');
-  const ctx = canvas.getContext('2d');
-  ctx.imageSmoothingEnabled = false;
+  const ctx = canvas.getContext('2d', { alpha: false });
 
-  const W = canvas.width;   // 640
-  const H = canvas.height;  // 360
-  const HUD_TOP_H = 28;
-  const HUD_BOTTOM_H = 20;
+  // Dimensiones lógicas dinámicas (100% pantalla completa, escala entera en píxeles físicos)
+  let S = 2;
+  let W = 640;
+  let H = 360;
+  const HUD_TOP_H = 34;
+  const HUD_BOTTOM_H = 22;
+  const SPRITE_SCALE = 2;
 
-  // --- Fuente bitmap pixel art 5x7 (sin fillText del navegador) ---
+  // --- Fuente bitmap pixel art 5x7 (nítida píxel a píxel, sin ctx.fillText) ---
   const PIXEL_FONT = {
     ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000'],
     'A': ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
@@ -131,45 +133,44 @@
     drawPass(0, 0, color);
   }
 
-  // --- Paleta y sprites pixel art de alta definición retro (640x360) ---
+  // --- Paleta y sprites pixel art ---
   const PALETTE = {
     '.': null,
-    // Contornos y neutros
-    'k': '#120d10', // contorno oscuro / botas
-    'K': '#2a2226', // gris oscuro / detalles botas y cinturón
+    'k': '#120d10',
+    'K': '#2a2226',
     // Protagonista (marine)
-    'd': '#1c3814', // sombra armadura
-    'g': '#366b26', // armadura verde media
-    'G': '#63a33e', // luz armadura
-    'L': '#93cf63', // brillo especular casco/hombreras
-    'n': '#154c6b', // borde visor
-    'v': '#2ea8d9', // visor medio
-    'V': '#8ef0ff', // reflejo visor
-    's': '#d9a477', // piel / guante claro
-    'S': '#a36d45', // sombra piel
-    'w': '#47515c', // metal arma oscuro
-    'm': '#7c8894', // metal arma medio
-    'M': '#c9d6e0', // brillo metal arma
-    'e': '#ff8a2b', // indicador energía arma
-    't': '#5c4938', // cinturón / cartucheras
+    'd': '#1c3814',
+    'g': '#366b26',
+    'G': '#63a33e',
+    'L': '#93cf63',
+    'n': '#154c6b',
+    'v': '#2ea8d9',
+    'V': '#8ef0ff',
+    's': '#d9a477',
+    'S': '#a36d45',
+    'w': '#47515c',
+    'm': '#7c8894',
+    'M': '#c9d6e0',
+    'e': '#ff8a2b',
+    't': '#5c4938',
     // Bicho 1 (imp rojo)
-    'o': '#4f1014', // sombra roja profunda
-    'r': '#9e2022', // rojo medio
-    'R': '#db4132', // rojo claro
-    'h': '#ff7a59', // brillo muscular
-    'y': '#ffd24a', // ojos amarillos
-    'Y': '#fff7b2', // brillo ojo
-    'b': '#e8d8b5', // cuernos / colmillos / garras
-    'B': '#a89372', // sombra cuerno
-    'x': '#2b080b', // boca interior
+    'o': '#4f1014',
+    'r': '#9e2022',
+    'R': '#db4132',
+    'h': '#ff7a59',
+    'y': '#ffd24a',
+    'Y': '#fff7b2',
+    'b': '#e8d8b5',
+    'B': '#a89372',
+    'x': '#2b080b',
     // Bicho 2 (bicho morado rápido)
-    'u': '#331047', // sombra morada
-    'p': '#6f2591', // morado medio
-    'P': '#ad4ed6', // morado claro
-    'q': '#dd8cff', // brillo caparazón
-    'a': '#56206e', // articulaciones patas
-    'c': '#52f25e', // ojos verdes veneno
-    'C': '#c8ffbd', // brillo ojo verde
+    'u': '#331047',
+    'p': '#6f2591',
+    'P': '#ad4ed6',
+    'q': '#dd8cff',
+    'a': '#56206e',
+    'c': '#52f25e',
+    'C': '#c8ffbd',
   };
 
   // Marine 22x24 (idle, paso izq, paso der)
@@ -254,7 +255,7 @@
     ],
   ];
 
-  // Imp rojo 22x22 (2 frames de marcha)
+  // Imp rojo 22x22
   const IMP_FRAMES = [
     [
       '.kb................bk.',
@@ -306,7 +307,7 @@
     ],
   ];
 
-  // Bicho morado rápido 22x16 (2 frames de correteo)
+  // Bicho morado rápido 22x16
   const BUG_FRAMES = [
     [
       '...kk............kk...',
@@ -346,7 +347,6 @@
     ],
   ];
 
-  // Iconos HUD pixel art
   const ICON_GRIDS = {
     skull: [
       '..kkkkkkk..',
@@ -447,11 +447,13 @@
     menu: bakeSprite(ICON_GRIDS.menu),
   };
 
-  // --- Suelo pre-renderizado con baldosas detalladas y grietas sutiles ---
-  function buildFloorCanvas() {
+  // --- Suelo pre-renderizado para cualquier tamaño de pantalla ---
+  let floorCanvas = null;
+
+  function buildFloorCanvas(width, height) {
     const fc = document.createElement('canvas');
-    fc.width = W;
-    fc.height = H;
+    fc.width = width;
+    fc.height = height;
     const g = fc.getContext('2d');
 
     const tile = 32;
@@ -461,8 +463,8 @@
       return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
     };
 
-    for (let ty = 0; ty < Math.ceil(H / tile); ty++) {
-      for (let tx = 0; tx < Math.ceil(W / tile); tx++) {
+    for (let ty = 0; ty < Math.ceil(height / tile); ty++) {
+      for (let tx = 0; tx < Math.ceil(width / tile); tx++) {
         const x = tx * tile;
         const y = ty * tile;
         const alt = (tx + ty) % 2 === 0;
@@ -515,27 +517,90 @@
       }
     }
 
-    const grad = g.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, W * 0.65);
+    const grad = g.createRadialGradient(
+      width / 2,
+      height / 2,
+      Math.min(width, height) * 0.3,
+      width / 2,
+      height / 2,
+      Math.max(width, height) * 0.68
+    );
     grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
-    grad.addColorStop(1, 'rgba(5, 2, 3, 0.38)');
+    grad.addColorStop(1, 'rgba(5, 2, 3, 0.42)');
     g.fillStyle = grad;
-    g.fillRect(0, 0, W, H);
+    g.fillRect(0, 0, width, height);
 
     return fc;
   }
 
-  const floorCanvas = buildFloorCanvas();
-
-  // --- Botones pixel art (coordenadas lógicas 640x360) ---
-  const MENU_START_BTN = { id: 'start', label: 'INICIAR', x: 212, y: 170, w: 216, h: 52, scale: 3 };
-  const GAMEOVER_RETRY_BTN = { id: 'retry', label: 'REINICIAR', x: 146, y: 214, w: 176, h: 42, scale: 2 };
-  const GAMEOVER_MENU_BTN = { id: 'menu', label: 'MENU', x: 338, y: 214, w: 156, h: 42, scale: 2 };
-
+  // --- Layout dinámico de botones pixel art (se recalcula en cada resize) ---
+  const MENU_START_BTN = { id: 'start', label: 'INICIAR', x: 0, y: 0, w: 224, h: 54, scale: 3 };
+  const GAMEOVER_RETRY_BTN = { id: 'retry', label: 'REINICIAR', x: 0, y: 0, w: 180, h: 44, scale: 2 };
+  const GAMEOVER_MENU_BTN = { id: 'menu', label: 'MENU', x: 0, y: 0, w: 150, h: 44, scale: 2 };
   const HUD_BUTTONS = {
-    menu: { id: 'hud_menu', x: W - 78, y: 4, w: 22, h: 20 },
-    restart: { id: 'hud_restart', x: W - 52, y: 4, w: 22, h: 20 },
-    mute: { id: 'hud_mute', x: W - 26, y: 4, w: 22, h: 20 },
+    menu: { id: 'hud_menu', x: 0, y: 5, w: 24, h: 24 },
+    restart: { id: 'hud_restart', x: 0, y: 5, w: 24, h: 24 },
+    mute: { id: 'hud_mute', x: 0, y: 5, w: 24, h: 24 },
   };
+
+  function updateLayout() {
+    HUD_BUTTONS.mute.x = W - 30;
+    HUD_BUTTONS.restart.x = W - 58;
+    HUD_BUTTONS.menu.x = W - 86;
+
+    const compact = W < 440;
+    MENU_START_BTN.scale = compact ? 2 : 3;
+    MENU_START_BTN.w = compact ? 168 : 224;
+    MENU_START_BTN.h = compact ? 44 : 54;
+    MENU_START_BTN.x = Math.round((W - MENU_START_BTN.w) / 2);
+    MENU_START_BTN.y = Math.round(H * 0.5 - MENU_START_BTN.h / 2 + 12);
+
+    const goBtnW1 = compact ? 148 : 180;
+    const goBtnW2 = compact ? 116 : 150;
+    const goGap = compact ? 12 : 20;
+    const totalGoW = goBtnW1 + goGap + goBtnW2;
+    GAMEOVER_RETRY_BTN.w = goBtnW1;
+    GAMEOVER_RETRY_BTN.h = compact ? 38 : 44;
+    GAMEOVER_RETRY_BTN.x = Math.round((W - totalGoW) / 2);
+    GAMEOVER_RETRY_BTN.y = Math.round(H / 2 + 34);
+
+    GAMEOVER_MENU_BTN.w = goBtnW2;
+    GAMEOVER_MENU_BTN.h = compact ? 38 : 44;
+    GAMEOVER_MENU_BTN.x = GAMEOVER_RETRY_BTN.x + goBtnW1 + goGap;
+    GAMEOVER_MENU_BTN.y = GAMEOVER_RETRY_BTN.y;
+  }
+
+  function resizeCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    const physW = Math.max(1, Math.round(window.innerWidth * dpr));
+    const physH = Math.max(1, Math.round(window.innerHeight * dpr));
+
+    // Escala entera exacta a píxeles físicos -> nitidez 100%, cero borrosidad
+    S = Math.max(1, Math.floor(Math.min(physW / 560, physH / 320)));
+    if (S < 1) S = 1;
+
+    canvas.width = physW;
+    canvas.height = physH;
+    W = Math.ceil(physW / S);
+    H = Math.ceil(physH / S);
+
+    ctx.setTransform(S, 0, 0, S, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+
+    floorCanvas = buildFloorCanvas(W, H);
+    updateLayout();
+
+    if (state && state.player) {
+      state.player.x = Math.max(24, Math.min(W - 24, state.player.x));
+      state.player.y = Math.max(HUD_TOP_H + 24, Math.min(H - HUD_BOTTOM_H - 24, state.player.y));
+    }
+    if (ui.embers.length) {
+      for (const em of ui.embers) {
+        em.x = Math.random() * W;
+        em.y = Math.random() * H;
+      }
+    }
+  }
 
   const ui = {
     pointerX: -1,
@@ -549,11 +614,11 @@
   function initMenuEmbers() {
     ui.embers = [];
     const colors = ['#ffd24a', '#ff9c2a', '#e04838', '#9e2320'];
-    for (let i = 0; i < 42; i++) {
+    for (let i = 0; i < 48; i++) {
       ui.embers.push({
         x: Math.random() * W,
         y: Math.random() * H,
-        vy: 16 + Math.random() * 30,
+        vy: 16 + Math.random() * 32,
         phase: Math.random() * Math.PI * 2,
         sway: 8 + Math.random() * 18,
         size: Math.random() < 0.4 ? 3 : 2,
@@ -570,8 +635,8 @@
     const rect = canvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return { x: 0, y: 0 };
     return {
-      x: ((clientX - rect.left) / rect.width) * W,
-      y: ((clientY - rect.top) / rect.height) * H,
+      x: ((clientX - rect.left) / rect.width) * (canvas.width / S),
+      y: ((clientY - rect.top) / rect.height) * (canvas.height / S),
     };
   }
 
@@ -701,6 +766,7 @@
     keys.clear();
     clearTouchMove();
   });
+  window.addEventListener('resize', resizeCanvas);
 
   canvas.addEventListener('pointermove', (e) => {
     const pos = clientToCanvas(e.clientX, e.clientY);
@@ -711,7 +777,7 @@
       const vx = pos.x - touchMove.originX;
       const vy = pos.y - touchMove.originY;
       const dist = Math.hypot(vx, vy);
-      const maxR = 36;
+      const maxR = 40;
       if (dist > 4) {
         const clamped = Math.min(dist, maxR);
         touchMove.dx = vx / dist;
@@ -818,7 +884,7 @@
       player: {
         x: W / 2,
         y: H / 2 + 4,
-        speed: 124,
+        speed: 148,
         hp: 5,
         maxHp: 5,
         invuln: 0,
@@ -826,8 +892,8 @@
         walkAnim: 0,
         moving: false,
         fireCooldown: 0,
-        fireRate: 0.42,
-        range: 300,
+        fireRate: 0.4,
+        range: 360,
         muzzle: 0,
         aimAngle: 0,
       },
@@ -860,7 +926,7 @@
   function spawnEnemy() {
     const edge = Math.floor(Math.random() * 4);
     let x, y;
-    const margin = 20;
+    const margin = 32;
     const playTop = HUD_TOP_H;
     const playBottom = H - HUD_BOTTOM_H;
     if (edge === 0) { x = Math.random() * W; y = playTop - margin; }
@@ -873,19 +939,19 @@
       kind: isBug ? 'bug' : 'imp',
       x,
       y,
-      speed: isBug ? 68 + Math.random() * 20 : 44 + Math.random() * 16,
+      speed: isBug ? 82 + Math.random() * 24 : 54 + Math.random() * 20,
       hp: isBug ? 2 : 3,
-      r: isBug ? 8 : 10,
+      r: isBug ? 14 : 18,
       hitFlash: 0,
       anim: Math.random() * 10,
       facing: 1,
     });
   }
 
-  function addParticles(x, y, color, count = 6, sizeMax = 3) {
+  function addParticles(x, y, color, count = 6, sizeMax = 4) {
     for (let i = 0; i < count; i++) {
       const a = Math.random() * Math.PI * 2;
-      const sp = 36 + Math.random() * 88;
+      const sp = 44 + Math.random() * 100;
       const maxLife = 0.22 + Math.random() * 0.24;
       state.particles.push({
         x,
@@ -939,8 +1005,8 @@
       const len = Math.hypot(dx, dy);
       dx /= len;
       dy /= len;
-      p.x = Math.max(14, Math.min(W - 14, p.x + dx * p.speed * dt));
-      p.y = Math.max(HUD_TOP_H + 14, Math.min(H - HUD_BOTTOM_H - 14, p.y + dy * p.speed * dt));
+      p.x = Math.max(24, Math.min(W - 24, p.x + dx * p.speed * dt));
+      p.y = Math.max(HUD_TOP_H + 24, Math.min(H - HUD_BOTTOM_H - 24, p.y + dy * p.speed * dt));
       if (dx !== 0) p.facing = dx > 0 ? 1 : -1;
       p.walkAnim += dt * 9;
       p.moving = true;
@@ -952,7 +1018,7 @@
     if (p.invuln > 0) p.invuln -= dt;
     if (p.muzzle > 0) p.muzzle -= dt;
 
-    // Auto-disparo al bicho más cercano dentro del rango
+    // Auto-disparo al bicho más cercano
     p.fireCooldown -= dt;
     if (p.fireCooldown <= 0 && state.enemies.length > 0) {
       let nearest = null;
@@ -968,20 +1034,20 @@
         const angle = Math.atan2(nearest.y - p.y, nearest.x - p.x);
         p.facing = Math.cos(angle) >= 0 ? 1 : -1;
         p.aimAngle = angle;
-        const speed = 340;
-        const muzzleX = p.x + p.facing * 11;
-        const muzzleY = p.y + 1;
+        const speed = 410;
+        const muzzleX = p.x + p.facing * 22;
+        const muzzleY = p.y + 2;
         state.bullets.push({
           x: muzzleX,
           y: muzzleY,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           angle,
-          life: 1.1,
+          life: 1.2,
         });
         p.fireCooldown = p.fireRate;
         p.muzzle = 0.065;
-        addParticles(muzzleX, muzzleY, '#ffe066', 2, 2);
+        addParticles(muzzleX, muzzleY, '#ffe066', 3, 2);
         beep(520, 180, 0.06, 'square', 0.05);
       }
     }
@@ -1003,16 +1069,16 @@
 
       for (let j = state.enemies.length - 1; j >= 0; j--) {
         const e = state.enemies[j];
-        if (Math.hypot(e.x - b.x, e.y - b.y) < e.r + 5) {
+        if (Math.hypot(e.x - b.x, e.y - b.y) < e.r + 7) {
           e.hp -= 1;
           e.hitFlash = 0.085;
           hit = true;
-          addParticles(b.x, b.y, '#ffd24a', 4, 2);
+          addParticles(b.x, b.y, '#ffd24a', 4, 3);
           if (e.hp <= 0) {
             const mainCol = e.kind === 'bug' ? '#b95ce0' : '#e04838';
             const darkCol = e.kind === 'bug' ? '#52f25e' : '#ff944d';
-            addParticles(e.x, e.y, mainCol, 9, 3);
-            addParticles(e.x, e.y, darkCol, 4, 2);
+            addParticles(e.x, e.y, mainCol, 10, 4);
+            addParticles(e.x, e.y, darkCol, 5, 3);
             state.enemies.splice(j, 1);
             state.kills += 1;
             beep(210, 75, 0.09, 'sawtooth', 0.05);
@@ -1023,7 +1089,7 @@
         }
       }
 
-      if (hit || b.life <= 0 || b.x < -16 || b.x > W + 16 || b.y < -16 || b.y > H + 16) {
+      if (hit || b.life <= 0 || b.x < -24 || b.x > W + 24 || b.y < -24 || b.y > H + 24) {
         state.bullets.splice(i, 1);
       }
     }
@@ -1037,10 +1103,10 @@
       e.anim += dt * (e.kind === 'bug' ? 9 : 6);
       if (e.hitFlash > 0) e.hitFlash -= dt;
 
-      if (p.invuln <= 0 && Math.hypot(e.x - p.x, e.y - p.y) < e.r + 9) {
+      if (p.invuln <= 0 && Math.hypot(e.x - p.x, e.y - p.y) < e.r + 15) {
         p.hp -= 1;
         p.invuln = 0.85;
-        addParticles(p.x, p.y, '#ff4040', 12, 3);
+        addParticles(p.x, p.y, '#ff4040', 14, 4);
         beep(140, 55, 0.16, 'sawtooth', 0.08);
         if (p.hp <= 0) {
           state.screen = 'gameOver';
@@ -1063,7 +1129,7 @@
   }
 
   // --- Dibujo de sprites, efectos y UI pixel art ---
-  function drawSprite(set, frameIdx, x, y, facing, flash = false, scale = 1) {
+  function drawSprite(set, frameIdx, x, y, facing, flash = false, scale = SPRITE_SCALE) {
     const f = set[frameIdx % set.length];
     const img = facing >= 0
       ? (flash ? f.rightHit : f.right)
@@ -1084,15 +1150,15 @@
   }
 
   function drawMuzzleFlash(p) {
-    const mx = Math.round(p.x + p.facing * 12);
-    const my = Math.round(p.y + 1);
+    const mx = Math.round(p.x + p.facing * 23);
+    const my = Math.round(p.y + 2);
     ctx.fillStyle = 'rgba(255, 136, 36, 0.65)';
-    ctx.fillRect(mx - 4, my - 4, 9, 9);
+    ctx.fillRect(mx - 6, my - 6, 13, 13);
     ctx.fillStyle = '#ffe46b';
-    ctx.fillRect(mx - 2, my - 5, 5, 11);
-    ctx.fillRect(mx - 5, my - 2, 11, 5);
+    ctx.fillRect(mx - 3, my - 8, 7, 17);
+    ctx.fillRect(mx - 8, my - 3, 17, 7);
     ctx.fillStyle = '#ffffff';
-    ctx.fillRect(mx - 2, my - 2, 5, 5);
+    ctx.fillRect(mx - 3, my - 3, 7, 7);
   }
 
   function drawBullets() {
@@ -1103,20 +1169,20 @@
       const ny = Math.sin(b.angle);
 
       ctx.fillStyle = 'rgba(255, 122, 24, 0.45)';
-      ctx.fillRect(Math.round(bx - nx * 5) - 1, Math.round(by - ny * 5) - 1, 3, 3);
+      ctx.fillRect(Math.round(bx - nx * 8) - 2, Math.round(by - ny * 8) - 2, 4, 4);
       ctx.fillStyle = 'rgba(255, 170, 50, 0.7)';
-      ctx.fillRect(Math.round(bx - nx * 3) - 1, Math.round(by - ny * 3) - 1, 3, 3);
+      ctx.fillRect(Math.round(bx - nx * 4) - 2, Math.round(by - ny * 4) - 2, 5, 5);
 
       ctx.fillStyle = '#ff7b1c';
-      ctx.fillRect(bx - 3, by - 3, 6, 6);
+      ctx.fillRect(bx - 4, by - 4, 8, 8);
       ctx.fillStyle = '#ffd24a';
-      ctx.fillRect(bx - 2, by - 2, 4, 4);
+      ctx.fillRect(bx - 3, by - 3, 6, 6);
       ctx.fillStyle = '#fffbe0';
       ctx.fillRect(bx - 1, by - 1, 2, 2);
     }
   }
 
-  function drawHeart(x, y, filled) {
+  function drawHeart(x, y, filled, scale = 2) {
     const shape = [
       '..kk...kk..',
       '.kRRk.kRRk.',
@@ -1138,7 +1204,7 @@
         else if (ch === 'h') ctx.fillStyle = '#ff9c8a';
         else if (ch === 'R') ctx.fillStyle = '#e03c31';
         else ctx.fillStyle = '#991b1e';
-        ctx.fillRect(x + col, y + row, 1, 1);
+        ctx.fillRect(x + col * scale, y + row * scale, scale, scale);
       }
     }
   }
@@ -1154,9 +1220,11 @@
     ctx.fillRect(rect.x, rect.y, 1, rect.h);
     ctx.fillRect(rect.x + rect.w - 1, rect.y, 1, rect.h);
 
-    const ix = Math.round(rect.x + (rect.w - icon.width) / 2);
-    const iy = Math.round(rect.y + (rect.h - icon.height) / 2);
-    ctx.drawImage(icon, ix, iy);
+    const iw = icon.width * 2;
+    const ih = icon.height * 2;
+    const ix = Math.round(rect.x + (rect.w - iw) / 2);
+    const iy = Math.round(rect.y + (rect.h - ih) / 2);
+    ctx.drawImage(icon, ix, iy, iw, ih);
   }
 
   function drawPixelButton(btn, variant = 'primary') {
@@ -1239,8 +1307,8 @@
     const cy = Math.round(touchMove.curY);
 
     ctx.fillStyle = 'rgba(233, 220, 196, 0.25)';
-    ctx.fillRect(ox - 18, oy - 2, 37, 4);
-    ctx.fillRect(ox - 2, oy - 18, 4, 37);
+    ctx.fillRect(ox - 20, oy - 2, 41, 4);
+    ctx.fillRect(ox - 2, oy - 20, 4, 41);
     ctx.fillStyle = 'rgba(233, 220, 196, 0.55)';
     ctx.fillRect(cx - 6, cy - 6, 13, 13);
     ctx.fillStyle = '#e04838';
@@ -1248,19 +1316,19 @@
   }
 
   function drawHud() {
-    // Barra superior
-    ctx.fillStyle = 'rgba(10, 6, 7, 0.84)';
+    ctx.fillStyle = 'rgba(10, 6, 7, 0.86)';
     ctx.fillRect(0, 0, W, HUD_TOP_H);
     ctx.fillStyle = '#472c2f';
     ctx.fillRect(0, HUD_TOP_H - 1, W, 1);
 
-    // Corazones pixel art
+    // Corazones pixel art (2x -> 22x20)
+    const heartStep = W < 420 ? 22 : 26;
     for (let i = 0; i < state.player.maxHp; i++) {
-      drawHeart(10 + i * 16, 9, i < state.player.hp);
+      drawHeart(10 + i * heartStep, 7, i < state.player.hp, 2);
     }
 
-    // Reloj central en fuente bitmap
-    drawPixelText(formatTime(state.time), W / 2, 7, {
+    // Reloj central en fuente bitmap 2x
+    drawPixelText(formatTime(state.time), W / 2, 10, {
       scale: 2,
       align: 'center',
       color: '#f0e2c8',
@@ -1269,11 +1337,11 @@
       shadowY: 1,
     });
 
-    // Bajas con calavera pixel art
+    // Bajas con calavera pixel art 2x
     const killsStr = String(state.kills);
     const killsW = measurePixelText(killsStr, 2);
     const killsRight = HUD_BUTTONS.menu.x - 14;
-    drawPixelText(killsStr, killsRight, 7, {
+    drawPixelText(killsStr, killsRight, 10, {
       scale: 2,
       align: 'right',
       color: '#ffd24a',
@@ -1281,7 +1349,9 @@
       shadowX: 1,
       shadowY: 1,
     });
-    ctx.drawImage(ICONS.skull, killsRight - killsW - ICONS.skull.width - 6, 9);
+    const skW = ICONS.skull.width * 2;
+    const skH = ICONS.skull.height * 2;
+    ctx.drawImage(ICONS.skull, killsRight - killsW - skW - 6, 8, skW, skH);
 
     // Botones HUD pixel art
     drawHudIconButton(HUD_BUTTONS.menu, ICONS.menu, false);
@@ -1289,18 +1359,20 @@
     drawHudIconButton(HUD_BUTTONS.mute, muted ? ICONS.soundOff : ICONS.soundOn, muted);
 
     // Barra inferior de controles 100% pixel art
-    ctx.fillStyle = 'rgba(10, 6, 7, 0.80)';
+    ctx.fillStyle = 'rgba(10, 6, 7, 0.82)';
     ctx.fillRect(0, H - HUD_BOTTOM_H, W, HUD_BOTTOM_H);
     ctx.fillStyle = '#331e21';
     ctx.fillRect(0, H - HUD_BOTTOM_H, W, 1);
 
     const hint = usedTouch
       ? 'ARRASTRA PARA MOVER   AUTO-DISPARO'
-      : 'WASD / FLECHAS: MOVER   AUTO-DISPARO   M: SONIDO   R: REINICIAR   ESC: MENU';
-    drawPixelText(hint, W / 2, H - HUD_BOTTOM_H + 6, {
+      : (W < 480
+        ? 'WASD: MOVER  M: SONIDO  R: REINICIAR'
+        : 'WASD / FLECHAS: MOVER   AUTO-DISPARO   M: SONIDO   R: REINICIAR   ESC: MENU');
+    drawPixelText(hint, W / 2, H - HUD_BOTTOM_H + 7, {
       scale: 1,
       align: 'center',
-      color: '#b8a694',
+      color: '#c2b19f',
       shadow: '#0c0506',
       shadowX: 1,
       shadowY: 1,
@@ -1313,7 +1385,6 @@
     ctx.fillStyle = 'rgba(10, 4, 6, 0.42)';
     ctx.fillRect(0, 0, W, H);
 
-    // Brasas ascendentes
     for (const em of ui.embers) {
       ctx.fillStyle = em.color;
       ctx.fillRect(Math.round(em.x), Math.round(em.y), em.size, em.size);
@@ -1335,26 +1406,23 @@
     ctx.fillRect(W - 20, H - 11, 12, 3);
     ctx.fillRect(W - 11, H - 20, 3, 12);
 
-    // Botón mute también accesible en el menú
     drawHudIconButton(HUD_BUTTONS.mute, muted ? ICONS.soundOff : ICONS.soundOn, muted);
 
-    // Sprites pixel art decorativos animados
+    // Sprites decorativos grandes (3x)
+    const decoScale = W < 480 ? 2 : 3;
     const bobHero = Math.round(Math.sin(ui.menuTime * 3.5) * 2);
     const bobImp = Math.round(Math.sin(ui.menuTime * 4.2 + 1.2) * 2);
     const bobBug = Math.round(Math.sin(ui.menuTime * 5.6 + 2.4) * 2);
     const heroFrame = 1 + (Math.floor(ui.menuTime * 5) % 2);
-    drawSprite(SPRITES.hero, heroFrame, 102, 206 + bobHero, 1, false, 2);
-    drawSprite(SPRITES.imp, Math.floor(ui.menuTime * 4.5), 516, 186 + bobImp, -1, false, 2);
-    drawSprite(SPRITES.bug, Math.floor(ui.menuTime * 7), 564, 240 + bobBug, -1, false, 2);
+    const sideY = MENU_START_BTN.y + MENU_START_BTN.h / 2 + 8;
 
-    if (Math.sin(ui.menuTime * 2.4) > 0.9) {
-      ctx.fillStyle = '#ff9c2a';
-      ctx.fillRect(126, 202 + bobHero, 9, 9);
-      ctx.fillStyle = '#fff099';
-      ctx.fillRect(128, 204 + bobHero, 5, 5);
-    }
+    drawSprite(SPRITES.hero, heroFrame, Math.round(W * 0.16), sideY + bobHero, 1, false, decoScale);
+    drawSprite(SPRITES.imp, Math.floor(ui.menuTime * 4.5), Math.round(W * 0.81), sideY - 14 + bobImp, -1, false, decoScale);
+    drawSprite(SPRITES.bug, Math.floor(ui.menuTime * 7), Math.round(W * 0.88), sideY + 34 + bobBug, -1, false, decoScale);
 
-    // Título pixel art "DEMONIOS" con degradado, contorno y sombra
+    // Título pixel art "DEMONIOS"
+    const titleScale = W < 440 ? 4 : 6;
+    const titleY = Math.max(24, MENU_START_BTN.y - 126);
     const titleGradient = [
       '#ffe885',
       '#ffc13b',
@@ -1364,8 +1432,8 @@
       '#94161a',
       '#630d12',
     ];
-    drawPixelText('DEMONIOS', W / 2, 42, {
-      scale: 6,
+    drawPixelText('DEMONIOS', W / 2, titleY, {
+      scale: titleScale,
       align: 'center',
       color: titleGradient,
       outline: '#1a0608',
@@ -1374,13 +1442,14 @@
       shadowY: 5,
     });
 
-    // Separador y subtítulo pixel art
+    const sepY = titleY + titleScale * 7 + 14;
+    const sepW = Math.min(300, W - 120);
     ctx.fillStyle = '#5c191c';
-    ctx.fillRect(170, 100, 300, 3);
+    ctx.fillRect(Math.round((W - sepW) / 2), sepY, sepW, 3);
     ctx.fillStyle = '#ffd24a';
-    ctx.fillRect(286, 100, 68, 3);
+    ctx.fillRect(Math.round(W / 2 - 34), sepY, 68, 3);
 
-    drawPixelText('PIXEL SURVIVOR', W / 2, 114, {
+    drawPixelText('PIXEL SURVIVOR', W / 2, sepY + 14, {
       scale: 2,
       align: 'center',
       color: '#e9dcc4',
@@ -1389,12 +1458,12 @@
       shadowY: 2,
     });
 
-    // Botón pixel art INICIAR
+    // Botón INICIAR
     const btnState = drawPixelButton(MENU_START_BTN, 'primary');
 
     const pulse = Math.round(Math.sin(ui.menuTime * 7) * 3);
     const arrowCol = btnState.hovered ? '#ffd24a' : '#e0583c';
-    const arrowY = MENU_START_BTN.y + 18 + btnState.yOff;
+    const arrowY = MENU_START_BTN.y + Math.floor((MENU_START_BTN.h - 14) / 2) + btnState.yOff;
     drawPixelText('>', MENU_START_BTN.x - 22 + pulse, arrowY, {
       scale: 2,
       color: arrowCol,
@@ -1411,7 +1480,7 @@
     });
 
     const blinkHint = Math.floor(ui.menuTime * 2.2) % 2 === 0;
-    drawPixelText('ENTER / ESPACIO / CLIC', W / 2, 238, {
+    drawPixelText('ENTER / ESPACIO / CLIC', W / 2, MENU_START_BTN.y + MENU_START_BTN.h + 16, {
       scale: 2,
       align: 'center',
       color: blinkHint ? '#d9c2a3' : '#8a7665',
@@ -1420,15 +1489,17 @@
       shadowY: 1,
     });
 
-    // Panel inferior de controles 100% pixel art
-    ctx.fillStyle = 'rgba(12, 6, 8, 0.80)';
-    ctx.fillRect(28, 286, W - 56, 52);
+    // Panel inferior de controles
+    const panelH = 48;
+    const panelY = H - panelH - 18;
+    ctx.fillStyle = 'rgba(12, 6, 8, 0.82)';
+    ctx.fillRect(24, panelY, W - 48, panelH);
     ctx.fillStyle = '#3c2226';
-    ctx.fillRect(28, 286, W - 56, 2);
-    ctx.fillRect(28, 336, W - 56, 2);
+    ctx.fillRect(24, panelY, W - 48, 2);
+    ctx.fillRect(24, panelY + panelH - 2, W - 48, 2);
 
-    drawPixelText('WASD / FLECHAS: MOVER   AUTO-DISPARO', W / 2, 297, {
-      scale: 2,
+    drawPixelText('WASD / FLECHAS: MOVER   AUTO-DISPARO', W / 2, panelY + 10, {
+      scale: W < 480 ? 1 : 2,
       align: 'center',
       color: '#e9dcc4',
       shadow: '#0c0506',
@@ -1437,7 +1508,7 @@
     });
 
     const muteLabel = muted ? 'M: SONIDO [OFF]' : 'M: SONIDO [ON]';
-    drawPixelText(muteLabel, W / 2, 319, {
+    drawPixelText(muteLabel, W / 2, panelY + 31, {
       scale: 1,
       align: 'center',
       color: muted ? '#e04838' : '#a8c98a',
@@ -1451,10 +1522,10 @@
     ctx.fillStyle = 'rgba(10, 4, 5, 0.78)';
     ctx.fillRect(0, 0, W, H);
 
-    const bx = 96;
-    const by = 64;
-    const bw = W - 192;
-    const bh = 232;
+    const bw = Math.min(460, W - 40);
+    const bh = 236;
+    const bx = Math.round((W - bw) / 2);
+    const by = Math.round((H - bh) / 2);
 
     ctx.fillStyle = '#180e10';
     ctx.fillRect(bx, by, bw, bh);
@@ -1473,8 +1544,8 @@
       '#821216',
       '#590b0f',
     ];
-    drawPixelText('HAS MUERTO', W / 2, by + 26, {
-      scale: 4,
+    drawPixelText('HAS MUERTO', W / 2, by + 24, {
+      scale: W < 440 ? 3 : 4,
       align: 'center',
       color: deadGradient,
       outline: '#140608',
@@ -1504,10 +1575,10 @@
     drawPixelButton(GAMEOVER_RETRY_BTN, 'primary');
     drawPixelButton(GAMEOVER_MENU_BTN, 'secondary');
 
-    drawPixelText('R / ENTER: REINICIAR   ESC: MENU', W / 2, by + 204, {
+    drawPixelText('R / ENTER: REINICIAR   ESC: MENU', W / 2, by + bh - 24, {
       scale: 1,
       align: 'center',
-      color: '#a8998a',
+      color: '#b8a694',
       shadow: '#0e0506',
       shadowX: 1,
       shadowY: 1,
@@ -1515,6 +1586,9 @@
   }
 
   function render() {
+    ctx.setTransform(S, 0, 0, S, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+
     if (state.screen === 'menu') {
       drawMenu();
       return;
@@ -1522,7 +1596,6 @@
 
     ctx.drawImage(floorCanvas, 0, 0);
 
-    // Partículas con tamaño decreciente
     for (const pt of state.particles) {
       const ratio = pt.life / pt.maxLife;
       const sz = Math.max(1, Math.round(pt.size * (0.4 + 0.6 * ratio)));
@@ -1530,7 +1603,6 @@
       ctx.fillRect(Math.round(pt.x - sz / 2), Math.round(pt.y - sz / 2), sz, sz);
     }
 
-    // Ordenar entidades por Y para solapamiento natural
     const p = state.player;
     const drawList = state.enemies.map((e) => ({ y: e.y, type: 'enemy', ref: e }));
     drawList.push({ y: p.y, type: 'player', ref: p });
@@ -1570,6 +1642,7 @@
     requestAnimationFrame(loop);
   }
 
+  resizeCanvas();
   initMenuEmbers();
   resetGame('menu');
   requestAnimationFrame(loop);
