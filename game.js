@@ -11,7 +11,7 @@
   const HUD_TOP_H = 34;
   const HUD_BOTTOM_H = 22;
   const HERO_SCALE = 1.4; // ~30% más pequeño que 2x (31x34)
-  const WORLD_W = 1856;   // Isla equivalente a ~8 pantallas (58 x 32 tiles)
+  const WORLD_W = 3712;   // Isla el doble de ancha (~16 pantallas)
   const WORLD_H = 1024;
   const ISLAND_PAD = 24;
   const MAX_ENEMIES = 38;
@@ -316,6 +316,26 @@
       'MMMMMMMMM',
       'MMMMMMMMM',
     ],
+    pause: [
+      '.MM...MM.',
+      '.MM...MM.',
+      '.MM...MM.',
+      '.MM...MM.',
+      '.MM...MM.',
+      '.MM...MM.',
+      '.MM...MM.',
+      '.MM...MM.',
+    ],
+    play: [
+      '.MM......',
+      '.MMMM....',
+      '.MMMMMM..',
+      '.MMMMMMMM',
+      '.MMMMMMMM',
+      '.MMMMMM..',
+      '.MMMM....',
+      '.MM......',
+    ],
     movieReel: [
       '....kkkkkkk....',
       '..kkMMMMMMMkk..',
@@ -401,23 +421,6 @@
       '...............',
       '...............',
     ],
-    speed: [
-      '.......kkk.....',
-      '......kyYyk....',
-      '.....kyyYyk....',
-      '....keeeeyk....',
-      '...keekyYyk....',
-      '..keeeekyk.....',
-      '..keRRekkk.....',
-      '.keRRRReek.....',
-      '.kRRRRRReek....',
-      '.kRRyyRRReek...',
-      '.kRRRRRRRReek..',
-      '.krrrrrrrrrrk..',
-      '..kkkkkkkkkkk..',
-      '...............',
-      '...............',
-    ],
     horse: [
       '........kk.....',
       '.......kSkk....',
@@ -449,6 +452,244 @@
       '...kbbbbbbbk...',
       '...kBBbbbBBk...',
       '....kkkkkkk....',
+      '...............',
+      '...............',
+    ],
+    magnet: [
+      '...............',
+      '..kkk.....kkk..',
+      '.kRRRk...kRRRk.',
+      '.kRMMRk.kRMMRk.',
+      '.kRMRRk.kRRMRk.',
+      '.kRRRk...kRRRk.',
+      '.kRRRk...kRRRk.',
+      '.kRRRkkkkkRRRk.',
+      '.kRRRRRRRRRRRk.',
+      '.kRRRRRRRRRRRk.',
+      '..kRRRRRRRRRk..',
+      '..kRRRkkkRRRk..',
+      '..kMMMk.kMMMk..',
+      '..kkkkk.kkkkk..',
+      '...............',
+    ],
+    orbit: [
+      '...............',
+      '.......k.......',
+      '......kyk......',
+      '......kyk......',
+      '.....kYYYk.....',
+      'kkkkkYYYYYkkkkk',
+      '.kYYYYYYYYYYYk.',
+      '..kYYYYYYYYYk..',
+      '...kYYYYYYYk...',
+      '...kYYYYYYYk...',
+      '..kYYYYkYYYYk..',
+      '..kYYYk.kYYYk..',
+      '.kYYYk...kYYYk.',
+      '.kYk.......kYk.',
+      '.kk.........kk.',
+    ],
+    turret: [
+      '...............',
+      '....kkkkkkk....',
+      '...kmmmmmmmk...',
+      '..kmMMMMMMMmk..',
+      '..kmMkkkkkMmk..',
+      '..kmMkYYYkMmk..',
+      '..kmMkkkkkMmk..',
+      '..kmMMMMMMMmk..',
+      '...kmmmmmmmk...',
+      '....kkkkkkk....',
+      '.......k.......',
+      '.......k.......',
+      '......kkk......',
+      '.....kkkkk.....',
+      '...............',
+    ],
+    homing: [
+      '...............',
+      '.......kk......',
+      '......kRRk.....',
+      '.....kRRRk.....',
+      '....kRRRRk.....',
+      '....kRRRRRk....',
+      '...kRRRRRRk....',
+      '...kRRRRRkk....',
+      '...kYYYYYk.....',
+      '...kYkkkYk.....',
+      '..kYYkkkYYk....',
+      '..kYk...kYk....',
+      '..kk.....kk....',
+      '...............',
+      '...............',
+    ],
+    flame: [
+      '...............',
+      '.......k.......',
+      '......kyk......',
+      '.....kyYk......',
+      '....kyYYyk.....',
+      '...kyYYYYyk....',
+      '...kyYhhYyk....',
+      '..kyYYhhYYyk...',
+      '..kyYhhhhYyk...',
+      '.kyYYhhhhYYyk..',
+      '.kyYhhhhhhYyk..',
+      '.kyYYhhhhYYyk..',
+      '..kyYYhhYYyk...',
+      '...kkkkkkkk....',
+      '...............',
+    ],
+    explosive: [
+      '...............',
+      '.....kkkkk.....',
+      '...kkRRRRRkk...',
+      '..kRRRRRRRRRk..',
+      '.kRRRRkkkRRRRk.',
+      '.kRRRkYYYkRRRk.',
+      'kRRRkYYYYYkRRRk',
+      'kRRRkYYYYYkRRRk',
+      'kRRRkYYYYYkRRRk',
+      '.kRRRkYYYkRRRk.',
+      '.kRRRRkkkRRRRk.',
+      '..kRRRRRRRRRk..',
+      '...kkRRRRRkk...',
+      '.....kkkkk.....',
+      '...............',
+    ],
+    blackhole: [
+      '...............',
+      '....kkkkkkk....',
+      '..kkPPPPPPPkk..',
+      '.kPPqqqqqqqPPk.',
+      '.kPqqqqqqqqqPk.',
+      'kPqqqkkkkkqqqPk',
+      'kPqqk.....kqqPk',
+      'kPqk...k...kqPk',
+      'kPqqk.....kqqPk',
+      'kPqqqkkkkkqqqPk',
+      '.kPqqqqqqqqqPk.',
+      '.kPPqqqqqqqPPk.',
+      '..kkPPPPPPPkk..',
+      '....kkkkkkk....',
+      '...............',
+    ],
+    fireworks: [
+      '...............',
+      '...k.......k...',
+      '..kyk.....kyk..',
+      '..kYk..k..kYk..',
+      '...k..kyk..k...',
+      '......kYk......',
+      '...k..kYk..k...',
+      '..kyk.kYk.kyk..',
+      '..kYk.kYk.kYk..',
+      '...k..kYk..k...',
+      '......kYk......',
+      '.....kkkkk.....',
+      '....kYyYyYk....',
+      '.....kkkkk.....',
+      '...............',
+    ],
+    double: [
+      '...............',
+      '..kkkkkkkkkkk..',
+      '..kMMMMMMMMMk..',
+      '..kMkkkkkkkMk..',
+      '...kMkkkkkMk...',
+      '....kMkkkMk....',
+      '.....kMkMk.....',
+      '......kMk......',
+      '.....kMkMk.....',
+      '....kMkkkMk....',
+      '...kMkkkkkMk...',
+      '..kMkkkkkkkMk..',
+      '..kMMMMMMMMMk..',
+      '..kkkkkkkkkkk..',
+      '...............',
+    ],
+    shield: [
+      '...............',
+      '...kkkkkkkkk...',
+      '..kVVVVVVVVVk..',
+      '.kVVvVVVVVvVVk.',
+      '.kVvVVVVVVVvVk.',
+      '.kVVVVVVVVVVVk.',
+      '.kVVVVVVVVVVVk.',
+      '.kVVVVVVVVVVVk.',
+      '..kVVVVVVVVVk..',
+      '..kVVVVVVVVVk..',
+      '...kVVVVVVVk...',
+      '....kVVVVVk....',
+      '.....kVVVk.....',
+      '......kVk......',
+      '.......k.......',
+    ],
+    ghost: [
+      '...............',
+      '.....kkkkk.....',
+      '...kkMMMMMkk...',
+      '..kMMMMMMMMMk..',
+      '.kMMkMMMkMMMMk.',
+      '.kMkkMMMkkMMMk.',
+      '.kMMMMMMMMMMMk.',
+      '.kMMMMMMMMMMMk.',
+      '.kMMMMMMMMMMMk.',
+      '.kMMkMMMMkMMMk.',
+      '.kMkkMMMMkkMMk.',
+      '.kMMMMMMMMMMMk.',
+      '.kMMMMMMMMMMMk.',
+      '.kMk.kMk.kMk.k.',
+      '.kk..kk..kk..kk',
+    ],
+    slow: [
+      '...............',
+      '.....kkkkk.....',
+      '...kkMMMMMkk...',
+      '..kMMYYYYYMMk..',
+      '.kMMYYkkkYYMMk.',
+      '.kMYYkkkkkYYMk.',
+      '.kMYkkMkMkkYMk.',
+      '.kMYkkMkMkkYMk.',
+      '.kMYKkkkkkKYMk.',
+      '.kMMYYkkkYYMMk.',
+      '..kMMYYYYYMMk..',
+      '...kkMMMMMkk...',
+      '.....kkkkk.....',
+      '...............',
+      '...............',
+    ],
+    decoy: [
+      '...............',
+      '....kkkkkk.....',
+      '...kssssssk....',
+      '...ksKssKsk....',
+      '...kssssssk....',
+      '....kRRRRk.....',
+      '...kkRRRRkk....',
+      '..kRkRRRRkRk...',
+      '..kRkRRRRkRk...',
+      '..kkkRRRRkkk...',
+      '....kRRRRk.....',
+      '....kRkkRk.....',
+      '....kRkkRk.....',
+      '...kkk..kkk....',
+      '...............',
+    ],
+    boxoffice: [
+      '...............',
+      '..kkkkkkkkkkk..',
+      '..kMMMMMMMMMk..',
+      '..kMkMkMkMkMk..',
+      '..kkkkkkkkkkk..',
+      '..kBBBBBBBBBk..',
+      '..kBbBbBbBbBk..',
+      '..kBbBbBbBbBk..',
+      '..kBbBbBbBbBk..',
+      '..kBbBbBbBbBk..',
+      '..kBbBbBbBbBk..',
+      '..kBBBBBBBBBk..',
+      '..kkkkkkkkkkk..',
       '...............',
       '...............',
     ],
@@ -655,17 +896,32 @@
     soundOff: bakeSprite(ICON_GRIDS.soundOff),
     restart: bakeSprite(ICON_GRIDS.restart),
     menu: bakeSprite(ICON_GRIDS.menu),
+    pause: bakeSprite(ICON_GRIDS.pause),
+    play: bakeSprite(ICON_GRIDS.play),
     movieReel: bakeSprite(ICON_GRIDS.movieReel),
     nuke: bakeSprite(ICON_GRIDS.nuke),
     freeze: bakeSprite(ICON_GRIDS.freeze),
     invis: bakeSprite(ICON_GRIDS.invis),
     gemini: bakeSprite(ICON_GRIDS.gemini),
-    speed: bakeSprite(ICON_GRIDS.speed),
     horse: bakeSprite(ICON_GRIDS.horse),
     giant: bakeSprite(ICON_GRIDS.giant),
+    magnet: bakeSprite(ICON_GRIDS.magnet),
+    orbit: bakeSprite(ICON_GRIDS.orbit),
+    turret: bakeSprite(ICON_GRIDS.turret),
+    homing: bakeSprite(ICON_GRIDS.homing),
+    flame: bakeSprite(ICON_GRIDS.flame),
+    explosive: bakeSprite(ICON_GRIDS.explosive),
+    blackhole: bakeSprite(ICON_GRIDS.blackhole),
+    fireworks: bakeSprite(ICON_GRIDS.fireworks),
+    double: bakeSprite(ICON_GRIDS.double),
+    shield: bakeSprite(ICON_GRIDS.shield),
+    ghost: bakeSprite(ICON_GRIDS.ghost),
+    slow: bakeSprite(ICON_GRIDS.slow),
+    decoy: bakeSprite(ICON_GRIDS.decoy),
+    boxoffice: bakeSprite(ICON_GRIDS.boxoffice),
   };
 
-  // --- Isla de ~8 pantallas + mini-muros marrones estilo mazmorra (transitables) ---
+  // --- Isla de ~16 pantallas + mini-muros marrones estilo mazmorra (transitables) ---
   const ISLAND_OBSTACLES = [];
 
   function generateIslandObstacles() {
@@ -679,7 +935,7 @@
     const centerX = WORLD_W / 2;
     const centerY = WORLD_H / 2;
 
-    for (let i = 0; i < 68; i++) {
+    for (let i = 0; i < 130; i++) {
       const shapeRoll = hash(i, 7, 1);
       const w = shapeRoll < 0.55 ? tile : (shapeRoll < 0.8 ? tile * 2 : tile);
       const h = shapeRoll < 0.55 ? tile : (shapeRoll < 0.8 ? tile : tile * 2);
@@ -903,9 +1159,11 @@
 
   // --- Layout dinámico de botones pixel art (se recalcula en cada resize) ---
   const MENU_START_BTN = { id: 'start', label: 'INICIAR', x: 0, y: 0, w: 224, h: 54, scale: 3 };
+  const PAUSE_RESUME_BTN = { id: 'resume', label: 'CONTINUAR', x: 0, y: 0, w: 204, h: 44, scale: 2 };
   const GAMEOVER_RETRY_BTN = { id: 'retry', label: 'REINICIAR', x: 0, y: 0, w: 180, h: 44, scale: 2 };
   const GAMEOVER_MENU_BTN = { id: 'menu', label: 'MENU', x: 0, y: 0, w: 150, h: 44, scale: 2 };
   const HUD_BUTTONS = {
+    pause: { id: 'hud_pause', x: 0, y: 5, w: 24, h: 24 },
     menu: { id: 'hud_menu', x: 0, y: 5, w: 24, h: 24 },
     restart: { id: 'hud_restart', x: 0, y: 5, w: 24, h: 24 },
     mute: { id: 'hud_mute', x: 0, y: 5, w: 24, h: 24 },
@@ -915,6 +1173,7 @@
     HUD_BUTTONS.mute.x = W - 30;
     HUD_BUTTONS.restart.x = W - 58;
     HUD_BUTTONS.menu.x = W - 86;
+    HUD_BUTTONS.pause.x = W - 114;
 
     const compact = W < 440;
     MENU_START_BTN.scale = compact ? 2 : 3;
@@ -922,6 +1181,11 @@
     MENU_START_BTN.h = compact ? 44 : 54;
     MENU_START_BTN.x = Math.round((W - MENU_START_BTN.w) / 2);
     MENU_START_BTN.y = Math.round(H * 0.5 - MENU_START_BTN.h / 2 + 12);
+
+    PAUSE_RESUME_BTN.w = compact ? 168 : 204;
+    PAUSE_RESUME_BTN.h = compact ? 38 : 44;
+    PAUSE_RESUME_BTN.x = Math.round((W - PAUSE_RESUME_BTN.w) / 2);
+    PAUSE_RESUME_BTN.y = Math.round(H / 2 - 6);
 
     const goBtnW1 = compact ? 148 : 180;
     const goBtnW2 = compact ? 116 : 150;
@@ -1010,8 +1274,9 @@
   function activeButtons() {
     if (!state) return [];
     if (state.screen === 'menu') return [MENU_START_BTN, HUD_BUTTONS.mute];
+    if (state.screen === 'paused') return [PAUSE_RESUME_BTN, HUD_BUTTONS.pause, HUD_BUTTONS.menu, HUD_BUTTONS.restart, HUD_BUTTONS.mute];
     if (state.screen === 'gameOver') return [GAMEOVER_RETRY_BTN, GAMEOVER_MENU_BTN, HUD_BUTTONS.mute];
-    return [HUD_BUTTONS.menu, HUD_BUTTONS.restart, HUD_BUTTONS.mute];
+    return [HUD_BUTTONS.pause, HUD_BUTTONS.menu, HUD_BUTTONS.restart, HUD_BUTTONS.mute];
   }
 
   function updateHover(px, py) {
@@ -1089,6 +1354,13 @@
     setTimeout(() => beep(220, 55, 0.25, 'triangle', 0.07), 140);
   }
 
+  function playDeathSfx() {
+    beep(340, 120, 0.18, 'sawtooth', 0.15);
+    setTimeout(() => beep(240, 90, 0.22, 'square', 0.14), 120);
+    setTimeout(() => beep(165, 58, 0.28, 'sawtooth', 0.15), 260);
+    setTimeout(() => beep(95, 40, 0.45, 'sawtooth', 0.14), 420);
+  }
+
   function playPowerupSfx(kind) {
     if (kind === 'freeze') {
       beep(920, 1480, 0.08, 'triangle', 0.06);
@@ -1096,6 +1368,37 @@
     } else if (kind === 'invis') {
       beep(640, 260, 0.14, 'sine', 0.06);
       setTimeout(() => beep(480, 760, 0.1, 'triangle', 0.05), 80);
+    } else if (kind === 'magnet' || kind === 'orbit') {
+      beep(300, 900, 0.1, 'sine', 0.06);
+      setTimeout(() => beep(600, 1200, 0.08, 'triangle', 0.05), 75);
+    } else if (kind === 'flash') {
+      beep(1400, 220, 0.09, 'square', 0.07);
+      setTimeout(() => beep(900, 120, 0.12, 'sine', 0.05), 55);
+    } else if (kind === 'turret') {
+      beep(1200, 380, 0.06, 'sawtooth', 0.05);
+      setTimeout(() => beep(760, 1500, 0.07, 'square', 0.05), 60);
+    } else if (kind === 'homing' || kind === 'explosive') {
+      beep(300, 620, 0.09, 'sawtooth', 0.06);
+      setTimeout(() => beep(520, 980, 0.08, 'square', 0.05), 70);
+    } else if (kind === 'flame') {
+      beep(220, 700, 0.16, 'sawtooth', 0.05);
+      setTimeout(() => beep(600, 240, 0.12, 'triangle', 0.04), 90);
+    } else if (kind === 'blackhole') {
+      beep(420, 90, 0.28, 'sine', 0.07);
+      setTimeout(() => beep(180, 700, 0.16, 'triangle', 0.05), 90);
+    } else if (kind === 'fireworks' || kind === 'double') {
+      beep(520, 1040, 0.08, 'square', 0.06);
+      setTimeout(() => beep(1040, 1560, 0.1, 'square', 0.05), 70);
+      setTimeout(() => beep(780, 1560, 0.12, 'triangle', 0.05), 150);
+    } else if (kind === 'shield' || kind === 'ghost') {
+      beep(520, 1040, 0.09, 'sine', 0.06);
+      setTimeout(() => beep(700, 1040, 0.1, 'triangle', 0.05), 80);
+    } else if (kind === 'slow' || kind === 'decoy') {
+      beep(700, 240, 0.14, 'triangle', 0.06);
+      setTimeout(() => beep(360, 200, 0.14, 'sine', 0.05), 90);
+    } else if (kind === 'boxoffice') {
+      beep(660, 990, 0.07, 'square', 0.05);
+      setTimeout(() => beep(990, 1320, 0.1, 'square', 0.05), 80);
     } else {
       beep(440, 660, 0.07, 'square', 0.05);
       setTimeout(() => beep(660, 880, 0.09, 'square', 0.05), 65);
@@ -1151,6 +1454,16 @@
       return;
     }
 
+    if (state.screen === 'paused') {
+      if (k === 'p' || k === 'enter' || k === ' ' || k === 'escape') togglePause();
+      else if (k === 'r') startGame();
+      return;
+    }
+
+    if (k === 'p') {
+      togglePause();
+      return;
+    }
     if (k === 'r') {
       startGame();
       return;
@@ -1219,7 +1532,12 @@
       return;
     }
 
-    if (state.screen === 'playing') {
+    if (state.screen === 'playing' || state.screen === 'paused') {
+      if (pointInRect(pos.x, pos.y, HUD_BUTTONS.pause)) {
+        togglePause();
+        ui.pressedId = null;
+        return;
+      }
       if (pointInRect(pos.x, pos.y, HUD_BUTTONS.restart)) {
         startGame();
         return;
@@ -1228,6 +1546,9 @@
         returnToMenu();
         return;
       }
+    }
+
+    if (state.screen === 'playing') {
       if (e.pointerType === 'touch' || e.pointerType === 'pen') {
         usedTouch = true;
         touchMove.active = true;
@@ -1258,6 +1579,10 @@
     if (state.screen === 'menu') {
       if (pointInRect(pos.x, pos.y, MENU_START_BTN) || pressed === 'start') {
         startGame();
+      }
+    } else if (state.screen === 'paused') {
+      if (pointInRect(pos.x, pos.y, PAUSE_RESUME_BTN) || pressed === 'resume') {
+        togglePause();
       }
     } else if (state.screen === 'gameOver') {
       if (pointInRect(pos.x, pos.y, GAMEOVER_MENU_BTN)) {
@@ -1292,6 +1617,8 @@
       nukeTimer: 26 + Math.random() * 10,
       powerupTimer: 11 + Math.random() * 6,
       nukeFlash: 0,
+      deathFlash: 0,
+      deathRing: null,
       shake: 0,
       freezeTimer: 0,
       invisTimer: 0,
@@ -1299,6 +1626,28 @@
       horseTimer: 0,
       horseFireCooldown: 0,
       giantTimer: 0,
+      magnetTimer: 0,
+      orbitTimer: 0,
+      orbitAngle: 0,
+      turretTimer: 0,
+      turret: null,
+      homingTimer: 0,
+      missileCooldown: 0,
+      flameTimer: 0,
+      explosiveTimer: 0,
+      blackholeTimer: 0,
+      blackhole: null,
+      doubleTimer: 0,
+      shieldTimer: 0,
+      shieldHits: 0,
+      ghostTimer: 0,
+      slowTimer: 0,
+      decoyTimer: 0,
+      decoy: null,
+      boxOfficeTimer: 0,
+      shockwave: null,
+      blasts: [],
+      fireworks: [],
       weaponId: WEAPONS[0].id,
       weaponBanner: null,
       cam: {
@@ -1332,16 +1681,26 @@
     };
   }
 
-  const POWERUP_KINDS = ['freeze', 'invis', 'gemini', 'speed', 'horse', 'giant'];
+  const POWERUP_KINDS = [
+    'freeze', 'invis', 'gemini', 'horse', 'giant',
+    'magnet', 'orbit', 'turret', 'homing', 'flame',
+    'explosive', 'blackhole', 'fireworks', 'shield', 'ghost',
+    'slow', 'decoy', 'boxoffice', 'double',
+  ];
 
-  function spawnPowerup(forcedKind) {
-    if (state.powerups.length >= 8) return;
+  function spawnPowerup(forcedKind, nearPlayer = false) {
+    if (state.powerups.length >= 26) return;
     const kind = forcedKind || POWERUP_KINDS[Math.floor(Math.random() * POWERUP_KINDS.length)];
     const margin = 80;
-    for (let tries = 0; tries < 14; tries++) {
+    for (let tries = 0; tries < 26; tries++) {
       // A veces aparece relativamente cerca del jugador para ir encontrándolos al explorar
       let x, y;
-      if (!forcedKind && tries < 6 && Math.random() < 0.65) {
+      if (nearPlayer) {
+        const ang = Math.random() * Math.PI * 2;
+        const dist = 170 + Math.random() * 560;
+        x = Math.max(margin, Math.min(WORLD_W - margin, state.player.x + Math.cos(ang) * dist));
+        y = Math.max(margin, Math.min(WORLD_H - margin, state.player.y + Math.sin(ang) * dist));
+      } else if (!forcedKind && tries < 6 && Math.random() < 0.65) {
         const ang = Math.random() * Math.PI * 2;
         const dist = 140 + Math.random() * 260;
         x = Math.max(margin, Math.min(WORLD_W - margin, state.player.x + Math.cos(ang) * dist));
@@ -1354,7 +1713,7 @@
       if (isInsideWall(x, y, 22)) continue;
       let tooClose = false;
       for (const pu of state.powerups) {
-        if (Math.hypot(x - pu.x, y - pu.y) < 150) { tooClose = true; break; }
+        if (Math.hypot(x - pu.x, y - pu.y) < (forcedKind ? 95 : 150)) { tooClose = true; break; }
       }
       if (!tooClose) {
         state.powerups.push({ kind, x, y, age: Math.random() * 6 });
@@ -1389,7 +1748,7 @@
     state = createGameState(screen);
     for (let i = 0; i < 5; i++) spawnNuke();
     for (const kind of POWERUP_KINDS) {
-      spawnPowerup(kind);
+      spawnPowerup(kind, true);
     }
     updateHover(ui.pointerX, ui.pointerY);
   }
@@ -1404,6 +1763,20 @@
     ensureAudio();
     playUiSfx();
     resetGame('menu');
+  }
+
+  function togglePause() {
+    if (!state || (state.screen !== 'playing' && state.screen !== 'paused')) return;
+    ensureAudio();
+    playUiSfx();
+    if (state.screen === 'playing') {
+      state.screen = 'paused';
+      keys.clear();
+      clearTouchMove();
+    } else {
+      state.screen = 'playing';
+    }
+    updateHover(ui.pointerX, ui.pointerY);
   }
 
   function spawnEnemy() {
@@ -1445,6 +1818,11 @@
       hitFlash: 0,
       anim: Math.random() * 10,
       facing: 1,
+      stun: 0,
+      orbitCd: 0,
+      flameCd: 0,
+      bhCd: 0,
+      dead: false,
     };
     resolveWallCollisions(enemy, enemy.r);
     state.enemies.push(enemy);
@@ -1497,6 +1875,90 @@
     }
   }
 
+  // Daña a un actor y gestiona su muerte/drops. No elimina del array:
+  // el barrido final de cada frame retira los enemigos con `dead = true`.
+  function damageEnemy(e, dmg, opts = {}) {
+    if (!e || e.dead) return false;
+    e.hp -= dmg;
+    e.hitFlash = 0.085;
+    if (e.hp <= 0) {
+      e.dead = true;
+      const mainCol = e.actor ? e.actor.c1 : '#f2c49b';
+      const darkCol = e.actor ? e.actor.c2 : '#c9242b';
+      addParticles(e.x, e.y, mainCol, 10, 4);
+      addParticles(e.x, e.y, darkCol, 5, 3);
+      if (e.actor && e.actor.movies && e.actor.movies.length) {
+        const movie = e.actor.movies[Math.floor(Math.random() * e.actor.movies.length)];
+        state.reels.push({
+          x: Math.max(ISLAND_PAD + 10, Math.min(WORLD_W - ISLAND_PAD - 10, e.x)),
+          y: Math.max(ISLAND_PAD + 10, Math.min(WORLD_H - ISLAND_PAD - 10, e.y)),
+          movie,
+          life: 16,
+          age: 0,
+        });
+      }
+      if (state.player.hp < state.player.maxHp && Math.random() < 0.07) {
+        spawnHeart(e.x, e.y);
+      }
+      state.kills += 1;
+      beep(210, 75, 0.09, 'sawtooth', 0.05);
+      return true;
+    }
+    if (!opts.silent) beep(320, 240, 0.03, 'triangle', 0.03);
+    return false;
+  }
+
+  // Explosión de área reutilizable (balas explosivas, misiles, fuegos artificiales).
+  function explodeAt(x, y, radius, dmg, color = '#ff9c2a') {
+    addParticles(x, y, color, 9, 4);
+    addParticles(x, y, '#ffe885', 5, 3);
+    if (state.blasts.length >= 24) state.blasts.shift();
+    state.blasts.push({ x, y, life: 0.24, maxLife: 0.24, r: radius });
+    for (const e of state.enemies) {
+      if (e.dead) continue;
+      if (Math.hypot(e.x - x, e.y - y) < radius) {
+        damageEnemy(e, dmg, { silent: true });
+      }
+    }
+  }
+
+  // Fuegos artificiales de estreno: 8 cohetes caen alrededor del jugador.
+  function launchFireworks() {
+    const p = state.player;
+    for (let i = 0; i < 8; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 80 + Math.random() * 230;
+      state.fireworks.push({
+        x: Math.max(ISLAND_PAD + 20, Math.min(WORLD_W - ISLAND_PAD - 20, p.x + Math.cos(ang) * dist)),
+        y: Math.max(ISLAND_PAD + 20, Math.min(WORLD_H - ISLAND_PAD - 20, p.y + Math.sin(ang) * dist)),
+        delay: 0.12 + i * 0.09 + Math.random() * 0.18,
+      });
+    }
+    beep(600, 1100, 0.08, 'triangle', 0.05);
+    setTimeout(() => beep(900, 400, 0.1, 'square', 0.04), 90);
+  }
+
+  // El doble de riesgo explota al terminar su tiempo.
+  function explodeDecoy() {
+    if (!state.decoy) return;
+    const { x, y } = state.decoy;
+    state.decoy = null;
+    state.decoyTimer = 0;
+    const radius = 145;
+    addParticles(x, y, '#ff9c2a', 20, 5);
+    addParticles(x, y, '#ffe885', 14, 4);
+    addParticles(x, y, '#8b5a2b', 10, 4);
+    state.shockwave = { x, y, life: 0.45, maxLife: 0.45, maxR: radius };
+    state.shake = 0.3;
+    beep(150, 42, 0.3, 'sawtooth', 0.1);
+    for (const e of state.enemies) {
+      if (e.dead) continue;
+      if (Math.hypot(e.x - x, e.y - y) < radius) {
+        damageEnemy(e, 4, { silent: true });
+      }
+    }
+  }
+
   function updateMenu(dt) {
     ui.menuTime += dt;
     for (const em of ui.embers) {
@@ -1514,6 +1976,24 @@
   function update(dt) {
     if (state.screen === 'menu') {
       updateMenu(dt);
+      return;
+    }
+    if (state.screen === 'gameOver') {
+      if (state.deathFlash > 0) state.deathFlash = Math.max(0, state.deathFlash - dt);
+      if (state.shake > 0) state.shake = Math.max(0, state.shake - dt);
+      if (state.deathRing) {
+        state.deathRing.life -= dt;
+        if (state.deathRing.life <= 0) state.deathRing = null;
+      }
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const pt = state.particles[i];
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
+        pt.vx *= 0.9;
+        pt.vy *= 0.9;
+        pt.life -= dt;
+        if (pt.life <= 0) state.particles.splice(i, 1);
+      }
       return;
     }
     if (state.screen !== 'playing') return;
@@ -1539,7 +2019,9 @@
       const moveSpeed = state.horseTimer > 0 ? p.speed * 1.28 : p.speed;
       p.x = Math.max(ISLAND_PAD, Math.min(WORLD_W - ISLAND_PAD, p.x + dx * moveSpeed * dt));
       p.y = Math.max(ISLAND_PAD, Math.min(WORLD_H - ISLAND_PAD, p.y + dy * moveSpeed * dt));
-      resolveWallCollisions(p, state.giantTimer > 0 ? 18 : 11);
+      if (state.ghostTimer <= 0) {
+        resolveWallCollisions(p, state.giantTimer > 0 ? 18 : 11);
+      }
       if (dx !== 0) p.facing = dx > 0 ? 1 : -1;
       p.walkAnim += dt * (state.horseTimer > 0 ? 12 : 9);
       p.moving = true;
@@ -1559,12 +2041,60 @@
     if (p.muzzle > 0) p.muzzle -= dt;
     if (state.nukeFlash > 0) state.nukeFlash = Math.max(0, state.nukeFlash - dt);
     if (state.shake > 0) state.shake = Math.max(0, state.shake - dt);
-    if (state.freezeTimer > 0) state.freezeTimer = Math.max(0, state.freezeTimer - dt);
-    if (state.invisTimer > 0) state.invisTimer = Math.max(0, state.invisTimer - dt);
-    if (state.horseTimer > 0) state.horseTimer = Math.max(0, state.horseTimer - dt);
-    if (state.giantTimer > 0) state.giantTimer = Math.max(0, state.giantTimer - dt);
+    // "Doble o nada": durante 8s el resto de efectos duran el doble (bajan a mitad de velocidad)
+    const buffDt = state.doubleTimer > 0 ? dt * 0.5 : dt;
+    if (state.freezeTimer > 0) state.freezeTimer = Math.max(0, state.freezeTimer - buffDt);
+    if (state.invisTimer > 0) state.invisTimer = Math.max(0, state.invisTimer - buffDt);
+    if (state.horseTimer > 0) state.horseTimer = Math.max(0, state.horseTimer - buffDt);
+    if (state.giantTimer > 0) state.giantTimer = Math.max(0, state.giantTimer - buffDt);
+    if (state.magnetTimer > 0) state.magnetTimer = Math.max(0, state.magnetTimer - buffDt);
+    if (state.homingTimer > 0) state.homingTimer = Math.max(0, state.homingTimer - buffDt);
+    if (state.flameTimer > 0) state.flameTimer = Math.max(0, state.flameTimer - buffDt);
+    if (state.explosiveTimer > 0) state.explosiveTimer = Math.max(0, state.explosiveTimer - buffDt);
+    if (state.ghostTimer > 0) state.ghostTimer = Math.max(0, state.ghostTimer - buffDt);
+    if (state.slowTimer > 0) state.slowTimer = Math.max(0, state.slowTimer - buffDt);
+    if (state.boxOfficeTimer > 0) state.boxOfficeTimer = Math.max(0, state.boxOfficeTimer - buffDt);
+    if (state.doubleTimer > 0) state.doubleTimer = Math.max(0, state.doubleTimer - dt);
+    if (state.orbitTimer > 0) {
+      state.orbitTimer = Math.max(0, state.orbitTimer - buffDt);
+      state.orbitAngle += dt * 3.6;
+    }
+    if (state.turretTimer > 0) {
+      state.turretTimer = Math.max(0, state.turretTimer - buffDt);
+      if (state.turretTimer <= 0) state.turret = null;
+    }
+    if (state.blackholeTimer > 0) {
+      state.blackholeTimer = Math.max(0, state.blackholeTimer - buffDt);
+      if (state.blackholeTimer <= 0) state.blackhole = null;
+    }
+    if (state.shieldTimer > 0) {
+      state.shieldTimer = Math.max(0, state.shieldTimer - buffDt);
+      if (state.shieldTimer <= 0) state.shieldHits = 0;
+    }
+    if (state.decoyTimer > 0) {
+      state.decoyTimer = Math.max(0, state.decoyTimer - buffDt);
+      if (state.decoyTimer <= 0) explodeDecoy();
+    }
+    if (state.shockwave) {
+      state.shockwave.life -= dt;
+      if (state.shockwave.life <= 0) state.shockwave = null;
+    }
+    for (let i = state.blasts.length - 1; i >= 0; i--) {
+      state.blasts[i].life -= dt;
+      if (state.blasts[i].life <= 0) state.blasts.splice(i, 1);
+    }
+    for (let i = state.fireworks.length - 1; i >= 0; i--) {
+      const fw = state.fireworks[i];
+      fw.delay -= dt;
+      if (fw.delay <= 0) {
+        explodeAt(fw.x, fw.y, 82, 2, '#ffd24a');
+        state.shake = Math.max(state.shake, 0.22);
+        beep(520, 180, 0.08, 'square', 0.04);
+        state.fireworks.splice(i, 1);
+      }
+    }
     if (state.geminiTimer > 0) {
-      state.geminiTimer = Math.max(0, state.geminiTimer - dt);
+      state.geminiTimer = Math.max(0, state.geminiTimer - buffDt);
       if (state.geminiTimer <= 0) state.twin = null;
     }
     if (state.weaponBanner) {
@@ -1581,6 +2111,7 @@
       let nearest = null;
       let bestDist = p.range;
       for (const e of state.enemies) {
+        if (e.dead) continue;
         const d = Math.hypot(e.x - shooter.x, e.y - shooter.y);
         if (d < bestDist) {
           bestDist = d;
@@ -1595,7 +2126,7 @@
       const muzzleX = shooter.x + shooter.facing * 16;
       const muzzleY = shooter.y + 1;
 
-      const dmgMult = (shooter === p && state.giantTimer > 0) ? 1.45 : 1;
+      const dmgMult = ((shooter === p && state.giantTimer > 0) ? 1.45 : 1) * (state.doubleTimer > 0 ? 2 : 1);
       const sizeBonus = (shooter === p && state.giantTimer > 0) ? 2 : 0;
 
       const fireBullet = (ang, opts = {}) => {
@@ -1637,13 +2168,56 @@
         if (withAudio) beep(190, 60, 0.13, 'sawtooth', 0.07);
       }
 
-      shooter.fireCooldown = fireRate;
+      shooter.fireCooldown = fireRate * (shooter === p && state.doubleTimer > 0 ? 0.5 : 1);
       shooter.muzzle = 0.065;
       addParticles(muzzleX, muzzleY, activeWeapon.color, 3, 2);
     };
 
     // Auto-disparo del protagonista
     tryAutoFire(p, p.fireRate, true);
+
+    // Misiles teledirigidos (10s): lanzan un proyectil que persigue al actor más cercano
+    if (state.homingTimer > 0) {
+      state.missileCooldown -= dt;
+      if (state.missileCooldown <= 0 && state.enemies.length > 0) {
+        let nearest = null;
+        let bestD2 = 520 * 520;
+        for (const e of state.enemies) {
+          if (e.dead) continue;
+          const dxE = e.x - p.x;
+          const dyE = e.y - p.y;
+          const d2 = dxE * dxE + dyE * dyE;
+          if (d2 < bestD2) {
+            bestD2 = d2;
+            nearest = e;
+          }
+        }
+        if (nearest) {
+          const ang = Math.atan2(nearest.y - p.y, nearest.x - p.x);
+          const mx = p.x + p.facing * 14;
+          const my = p.y - 2;
+          state.bullets.push({
+            x: mx,
+            y: my,
+            vx: Math.cos(ang) * 290,
+            vy: Math.sin(ang) * 290,
+            angle: ang,
+            life: 3.4,
+            dmg: 1.1 * (state.doubleTimer > 0 ? 2 : 1),
+            pierce: 0,
+            homing: true,
+            explodeRadius: 58,
+            explodeDmg: 0.9,
+            hitSet: new Set(),
+            style: 'missile',
+            size: 8,
+          });
+          state.missileCooldown = 0.55;
+          addParticles(mx, my, '#ff8a2b', 4, 3);
+          beep(480, 260, 0.06, 'sawtooth', 0.04);
+        }
+      }
+    }
 
     // Caballo (20s): también dispara proyectiles propios al enemigo más cercano
     if (state.horseTimer > 0 && state.enemies.length > 0) {
@@ -1652,6 +2226,7 @@
         let nearest = null;
         let bestD2 = p.range * p.range;
         for (const e of state.enemies) {
+          if (e.dead) continue;
           const dxE = e.x - p.x;
           const dyE = e.y - p.y;
           const d2 = dxE * dxE + dyE * dyE;
@@ -1708,7 +2283,100 @@
       tryAutoFire(tw, p.fireRate, false);
     }
 
-    // Aparición de actores (más moderada y con tope máximo MAX_ENEMIES para fluidez y equilibrio)
+    // Cañón de alfombra roja (torreta 10s): dispara solo al actor más cercano
+    if (state.turret && state.turretTimer > 0) {
+      const tu = state.turret;
+      if (tu.muzzle > 0) tu.muzzle -= dt;
+      tu.fireCooldown -= dt;
+      if (tu.fireCooldown <= 0 && state.enemies.length > 0) {
+        let nearest = null;
+        let bestD2 = 330 * 330;
+        for (const e of state.enemies) {
+          if (e.dead) continue;
+          const dxE = e.x - tu.x;
+          const dyE = e.y - tu.y;
+          const d2 = dxE * dxE + dyE * dyE;
+          if (d2 < bestD2) {
+            bestD2 = d2;
+            nearest = e;
+          }
+        }
+        if (nearest) {
+          const ang = Math.atan2(nearest.y - (tu.y - 10), nearest.x - tu.x);
+          const bx = tu.x + Math.cos(ang) * 13;
+          const by = tu.y - 10 + Math.sin(ang) * 13;
+          state.bullets.push({
+            x: bx,
+            y: by,
+            vx: Math.cos(ang) * 440,
+            vy: Math.sin(ang) * 440,
+            angle: ang,
+            life: 1.0,
+            dmg: 1.0,
+            pierce: 0,
+            hitSet: new Set(),
+            style: 'plasma',
+            size: 6,
+          });
+          tu.angle = ang;
+          tu.muzzle = 0.07;
+          tu.fireCooldown = state.doubleTimer > 0 ? p.fireRate * 0.5 : p.fireRate;
+          addParticles(bx, by, '#8ef0ff', 2, 2);
+        }
+      }
+    }
+
+    // Lanzallamas (6s): cono continuo que quema a los actores cercanos
+    if (state.flameTimer > 0) {
+      const aim = p.aimAngle || (p.facing > 0 ? 0 : Math.PI);
+      for (const e of state.enemies) {
+        if (e.dead || e.flameCd > 0) continue;
+        const dxE = e.x - p.x;
+        const dyE = e.y - p.y;
+        const dist = Math.hypot(dxE, dyE);
+        if (dist > 165) continue;
+        const angE = Math.atan2(dyE, dxE);
+        const diff = Math.atan2(Math.sin(angE - aim), Math.cos(angE - aim));
+        if (Math.abs(diff) < 0.62) {
+          e.flameCd = 0.22;
+          addParticles(e.x, e.y, '#ff8a2b', 4, 3);
+          damageEnemy(e, 0.6, { silent: true });
+        }
+      }
+      if (Math.random() < 0.85) {
+        const t = 18 + Math.random() * 135;
+        const spread = (Math.random() * 2 - 1) * (6 + t * 0.34);
+        const fx = p.x + Math.cos(aim) * t - Math.sin(aim) * spread;
+        const fy = p.y + Math.sin(aim) * t + Math.cos(aim) * spread;
+        addParticles(fx, fy, Math.random() < 0.5 ? '#ff8a2b' : '#ffd24a', 1, 3);
+      }
+    }
+
+    // Agujero negro (5s): atrae y desgasta a los actores cercanos
+    if (state.blackhole) {
+      const bh = state.blackhole;
+      for (const e of state.enemies) {
+        if (e.dead) continue;
+        const dxE = bh.x - e.x;
+        const dyE = bh.y - e.y;
+        const dist = Math.hypot(dxE, dyE);
+        if (dist > 330 || dist < 0.001) continue;
+        const pull = 230 * dt * (0.55 + 0.45 * (1 - dist / 330));
+        e.x += (dxE / dist) * pull;
+        e.y += (dyE / dist) * pull;
+        resolveWallCollisions(e, e.r);
+        if (dist < 95 && e.bhCd <= 0) {
+          e.bhCd = 0.28;
+          addParticles(e.x, e.y, '#dd8cff', 3, 3);
+          damageEnemy(e, 0.5, { silent: true });
+        }
+      }
+      if (Math.random() < 0.5) {
+        const a = Math.random() * Math.PI * 2;
+        const rr = 50 + Math.random() * 90;
+        addParticles(bh.x + Math.cos(a) * rr, bh.y + Math.sin(a) * rr, '#ad4ed6', 1, 2);
+      }
+    }
     state.spawnTimer -= dt;
     if (state.spawnTimer <= 0) {
       if (state.enemies.length < MAX_ENEMIES) {
@@ -1730,6 +2398,34 @@
     // Actualizar balas
     for (let i = state.bullets.length - 1; i >= 0; i--) {
       const b = state.bullets[i];
+
+      if (b.homing) {
+        let target = null;
+        let bestD2 = 460 * 460;
+        for (const e of state.enemies) {
+          if (e.dead) continue;
+          const dxE = e.x - b.x;
+          const dyE = e.y - b.y;
+          const d2 = dxE * dxE + dyE * dyE;
+          if (d2 < bestD2) {
+            bestD2 = d2;
+            target = e;
+          }
+        }
+        if (target) {
+          const cur = Math.atan2(b.vy, b.vx);
+          const desired = Math.atan2(target.y - b.y, target.x - b.x);
+          const diff = Math.atan2(Math.sin(desired - cur), Math.cos(desired - cur));
+          const maxTurn = 7.5 * dt;
+          const na = cur + Math.max(-maxTurn, Math.min(maxTurn, diff));
+          const spd = Math.hypot(b.vx, b.vy);
+          b.vx = Math.cos(na) * spd;
+          b.vy = Math.sin(na) * spd;
+          b.angle = na;
+        }
+        if (Math.random() < 0.5) addParticles(b.x, b.y, '#ff8a2b', 1, 2);
+      }
+
       b.x += b.vx * dt;
       b.y += b.vy * dt;
       b.life -= dt;
@@ -1737,38 +2433,19 @@
 
       for (let j = state.enemies.length - 1; j >= 0; j--) {
         const e = state.enemies[j];
+        if (e.dead) continue;
         if (b.hitSet && b.hitSet.has(e)) continue;
         const hitR = e.r + Math.max(5, b.size * 0.6);
         const dxB = e.x - b.x;
         const dyB = e.y - b.y;
         if (dxB * dxB + dyB * dyB < hitR * hitR) {
-          e.hp -= b.dmg || 1;
-          e.hitFlash = 0.085;
           if (b.hitSet) b.hitSet.add(e);
           addParticles(b.x, b.y, '#ffd24a', 4, 3);
-          if (e.hp <= 0) {
-            const mainCol = e.actor ? e.actor.c1 : '#f2c49b';
-            const darkCol = e.actor ? e.actor.c2 : '#c9242b';
-            addParticles(e.x, e.y, mainCol, 10, 4);
-            addParticles(e.x, e.y, darkCol, 5, 3);
-            if (e.actor && e.actor.movies && e.actor.movies.length) {
-              const movie = e.actor.movies[Math.floor(Math.random() * e.actor.movies.length)];
-              state.reels.push({
-                x: Math.max(ISLAND_PAD + 10, Math.min(WORLD_W - ISLAND_PAD - 10, e.x)),
-                y: Math.max(ISLAND_PAD + 10, Math.min(WORLD_H - ISLAND_PAD - 10, e.y)),
-                movie,
-                life: 16,
-                age: 0,
-              });
-            }
-            if (p.hp < p.maxHp && Math.random() < 0.07) {
-              spawnHeart(e.x, e.y);
-            }
-            state.enemies.splice(j, 1);
-            state.kills += 1;
-            beep(210, 75, 0.09, 'sawtooth', 0.05);
-          } else {
-            beep(320, 240, 0.03, 'triangle', 0.03);
+          damageEnemy(e, b.dmg || 1);
+          if (b.explodeRadius) {
+            explodeAt(b.x, b.y, b.explodeRadius, b.explodeDmg || 0.8, '#ff8a2b');
+          } else if (state.explosiveTimer > 0) {
+            explodeAt(b.x, b.y, 48, 0.8, '#ff9c2a');
           }
 
           if (b.pierce > 0) {
@@ -1785,40 +2462,91 @@
       }
     }
 
-    // Actualizar actores enemigos (respetando congelación e invisibilidad)
+    // Actualizar actores enemigos (respetando congelación, aturdimiento, slow-mo y señuelo)
     const frozen = state.freezeTimer > 0;
     const invisible = state.invisTimer > 0;
+    const slowFactor = state.slowTimer > 0 ? 0.35 : 1;
+    const decoy = (state.decoy && state.decoyTimer > 0) ? state.decoy : null;
     for (const e of state.enemies) {
+      if (e.dead) continue;
       if (e.hitFlash > 0) e.hitFlash -= dt;
+      if (e.orbitCd > 0) e.orbitCd = Math.max(0, e.orbitCd - dt);
+      if (e.flameCd > 0) e.flameCd = Math.max(0, e.flameCd - dt);
+      if (e.bhCd > 0) e.bhCd = Math.max(0, e.bhCd - dt);
 
-      if (!frozen) {
+      if (e.stun > 0) {
+        e.stun = Math.max(0, e.stun - dt);
+      } else if (!frozen) {
         let ang;
-        let spd = e.speed;
+        let spd = e.speed * slowFactor;
         if (invisible) {
           if (e.wanderAngle === undefined || Math.random() < dt * 1.4) {
             e.wanderAngle = Math.random() * Math.PI * 2;
           }
           ang = e.wanderAngle;
-          spd = e.speed * 0.45;
+          spd = e.speed * 0.45 * slowFactor;
         } else {
-          ang = Math.atan2(p.y - e.y, p.x - e.x);
+          const target = decoy || p;
+          ang = Math.atan2(target.y - e.y, target.x - e.x);
         }
         e.x += Math.cos(ang) * spd * dt;
         e.y += Math.sin(ang) * spd * dt;
         resolveWallCollisions(e, e.r);
         e.facing = Math.cos(ang) >= 0 ? 1 : -1;
-        e.anim += dt * 6;
+        e.anim += dt * (state.slowTimer > 0 ? 3 : 6);
       }
 
       if (!invisible && p.invuln <= 0 && Math.hypot(e.x - p.x, e.y - p.y) < e.r + 10) {
-        p.hp -= 1;
-        p.invuln = 0.85;
-        addParticles(p.x, p.y, '#ff4040', 14, 4);
-        beep(140, 55, 0.16, 'sawtooth', 0.08);
-        if (p.hp <= 0) {
-          state.screen = 'gameOver';
-          clearTouchMove();
-          updateHover(ui.pointerX, ui.pointerY);
+        if (state.shieldHits > 0) {
+          state.shieldHits -= 1;
+          if (state.shieldHits <= 0) state.shieldTimer = 0;
+          p.invuln = 0.7;
+          const ang = Math.atan2(e.y - p.y, e.x - p.x);
+          e.x = Math.max(ISLAND_PAD, Math.min(WORLD_W - ISLAND_PAD, e.x + Math.cos(ang) * 72));
+          e.y = Math.max(ISLAND_PAD, Math.min(WORLD_H - ISLAND_PAD, e.y + Math.sin(ang) * 72));
+          resolveWallCollisions(e, e.r);
+          addParticles(p.x, p.y, '#8ef0ff', 16, 4);
+          addParticles(p.x, p.y, '#ffffff', 8, 3);
+          beep(880, 220, 0.1, 'square', 0.06);
+        } else {
+          p.hp -= 1;
+          p.invuln = 0.85;
+          addParticles(p.x, p.y, '#ff4040', 14, 4);
+          if (p.hp <= 0) {
+            state.screen = 'gameOver';
+            state.deathFlash = 0.65;
+            state.shake = 0.45;
+            state.deathRing = { x: p.x, y: p.y, life: 0.6, maxLife: 0.6, maxR: 130 };
+            addParticles(p.x, p.y, '#ff2a2a', 26, 5);
+            addParticles(p.x, p.y, '#ff9c2a', 16, 4);
+            addParticles(p.x, p.y, '#ffffff', 10, 3);
+            playDeathSfx();
+            clearTouchMove();
+            updateHover(ui.pointerX, ui.pointerY);
+          } else {
+            beep(140, 55, 0.16, 'sawtooth', 0.08);
+          }
+        }
+      }
+    }
+
+    // Óscars orbitando (12s): cortan a los actores que se acercan
+    if (state.orbitTimer > 0) {
+      const orbCount = 4;
+      const orbRadius = 46;
+      for (let oi = 0; oi < orbCount; oi++) {
+        const oa = state.orbitAngle + (Math.PI * 2 * oi) / orbCount;
+        const ox = p.x + Math.cos(oa) * orbRadius;
+        const oy = p.y + Math.sin(oa) * orbRadius;
+        for (const e of state.enemies) {
+          if (e.dead || e.orbitCd > 0) continue;
+          if (Math.hypot(e.x - ox, e.y - oy) < e.r + 14) {
+            e.orbitCd = 0.42;
+            addParticles(e.x, e.y, '#ffd24a', 6, 3);
+            addParticles(e.x, e.y, '#fff7b2', 3, 2);
+            damageEnemy(e, 1, { silent: true });
+            beep(1040, 620, 0.04, 'triangle', 0.04);
+          }
         }
       }
     }
@@ -1841,8 +2569,8 @@
       h.life -= dt;
 
       const dist = Math.hypot(p.x - h.x, p.y - h.y);
-      if (dist < 52 && dist > 1) {
-        const pull = 120 * dt;
+      if ((dist < 52 || state.magnetTimer > 0) && dist > 1) {
+        const pull = (state.magnetTimer > 0 ? 540 : 120) * dt;
         h.x += ((p.x - h.x) / dist) * pull;
         h.y += ((p.y - h.y) / dist) * pull;
       }
@@ -1868,15 +2596,15 @@
       reel.life -= dt;
 
       const dist = Math.hypot(p.x - reel.x, p.y - reel.y);
-      if (dist < 56 && dist > 1) {
-        const pull = 120 * dt;
+      if ((dist < 56 || state.magnetTimer > 0) && dist > 1) {
+        const pull = (state.magnetTimer > 0 ? 560 : 120) * dt;
         reel.x += ((p.x - reel.x) / dist) * pull;
         reel.y += ((p.y - reel.y) / dist) * pull;
       }
 
       if (dist < 28) {
         p.fireRate = Math.max(0.14, p.fireRate * 0.985);
-        state.reelsCollected += 1;
+        state.reelsCollected += state.boxOfficeTimer > 0 ? 2 : 1;
         addParticles(reel.x, reel.y, '#ffd24a', 10, 3);
         addParticles(reel.x, reel.y, '#ffffff', 4, 2);
         const nextWeapon = getWeaponForReels(state.reelsCollected);
@@ -1927,6 +2655,7 @@
 
         for (let j = state.enemies.length - 1; j >= 0; j--) {
           const e = state.enemies[j];
+          if (e.dead) continue;
           if (e.x >= viewLeft && e.x <= viewRight && e.y >= viewTop && e.y <= viewBottom) {
             addParticles(e.x, e.y, '#ff7b1c', 12, 4);
             addParticles(e.x, e.y, '#ffe885', 8, 3);
@@ -1974,10 +2703,6 @@
           resolveWallCollisions(state.twin, 11);
           addParticles(pu.x, pu.y, '#69ff6b', 12, 4);
           state.weaponBanner = { text: 'GEMINI 10S!', color: '#69ff6b', life: 1.8 };
-        } else if (pu.kind === 'speed') {
-          p.speed = Math.min(255, p.speed + 10);
-          addParticles(pu.x, pu.y, '#ffd24a', 12, 3);
-          state.weaponBanner = { text: 'VELOCIDAD +!', color: '#ffd24a', life: 1.6 };
         } else if (pu.kind === 'horse') {
           state.horseTimer = 20;
           state.horseFireCooldown = 0.15;
@@ -1987,8 +2712,91 @@
           state.giantTimer = 12;
           addParticles(pu.x, pu.y, '#ff5c5c', 14, 4);
           state.weaponBanner = { text: 'GIGANTE 2X!', color: '#ff6b6b', life: 1.8 };
+        } else if (pu.kind === 'magnet') {
+          state.magnetTimer = 10;
+          addParticles(pu.x, pu.y, '#ff5c5c', 14, 4);
+          state.weaponBanner = { text: 'IMAN DE PELICULAS 10S!', color: '#ff8a8a', life: 1.9 };
+        } else if (pu.kind === 'orbit') {
+          state.orbitTimer = 12;
+          state.orbitAngle = 0;
+          addParticles(pu.x, pu.y, '#ffd24a', 16, 4);
+          state.weaponBanner = { text: 'OSCARS ORBITANDO 12S!', color: '#ffd24a', life: 1.9 };
+        } else if (pu.kind === 'turret') {
+          state.turretTimer = 10;
+          state.turret = {
+            x: p.x - p.facing * 20,
+            y: p.y,
+            fireCooldown: 0.12,
+            muzzle: 0,
+            angle: 0,
+          };
+          resolveWallCollisions(state.turret, 10);
+          addParticles(pu.x, pu.y, '#8ef0ff', 14, 4);
+          state.weaponBanner = { text: 'TORRETA ALFOMBRA ROJA 10S!', color: '#8ef0ff', life: 1.9 };
+        } else if (pu.kind === 'homing') {
+          state.homingTimer = 10;
+          state.missileCooldown = 0.05;
+          addParticles(pu.x, pu.y, '#ff8a2b', 14, 4);
+          state.weaponBanner = { text: 'MISILES TELEDIRIGIDOS 10S!', color: '#ff8a2b', life: 1.9 };
+        } else if (pu.kind === 'flame') {
+          state.flameTimer = 6;
+          addParticles(pu.x, pu.y, '#ff8a2b', 16, 4);
+          state.weaponBanner = { text: 'LANZALLAMAS 6S!', color: '#ff8a2b', life: 1.8 };
+        } else if (pu.kind === 'explosive') {
+          state.explosiveTimer = 10;
+          addParticles(pu.x, pu.y, '#ff9c2a', 14, 4);
+          state.weaponBanner = { text: 'BALAS EXPLOSIVAS 10S!', color: '#ff9c2a', life: 1.9 };
+        } else if (pu.kind === 'blackhole') {
+          state.blackholeTimer = 5;
+          const bhx = p.x + p.facing * 80;
+          state.blackhole = {
+            x: Math.max(ISLAND_PAD + 20, Math.min(WORLD_W - ISLAND_PAD - 20, bhx)),
+            y: p.y,
+          };
+          addParticles(pu.x, pu.y, '#ad4ed6', 16, 4);
+          state.weaponBanner = { text: 'AGUJERO NEGRO 5S!', color: '#dd8cff', life: 1.9 };
+        } else if (pu.kind === 'fireworks') {
+          launchFireworks();
+          state.weaponBanner = { text: 'FUEGOS DE ESTRENO!', color: '#ffd24a', life: 1.9 };
+        } else if (pu.kind === 'double') {
+          state.doubleTimer = 8;
+          addParticles(pu.x, pu.y, '#ffd24a', 18, 4);
+          addParticles(pu.x, pu.y, '#dd8cff', 10, 3);
+          state.weaponBanner = { text: 'DOBLE O NADA 8S!', color: '#ffe885', life: 2.1 };
+        } else if (pu.kind === 'shield') {
+          state.shieldHits = 2;
+          state.shieldTimer = 8;
+          addParticles(pu.x, pu.y, '#8ef0ff', 14, 4);
+          state.weaponBanner = { text: 'ESCUDO 2 GOLPES!', color: '#8ef0ff', life: 1.8 };
+        } else if (pu.kind === 'ghost') {
+          state.ghostTimer = 8;
+          addParticles(pu.x, pu.y, '#8ef0ff', 14, 4);
+          state.weaponBanner = { text: 'FANTASMA 8S!', color: '#bff4ff', life: 1.8 };
+        } else if (pu.kind === 'slow') {
+          state.slowTimer = 6;
+          addParticles(pu.x, pu.y, '#6fb6ff', 14, 4);
+          state.weaponBanner = { text: 'CAMARA LENTA 6S!', color: '#6fb6ff', life: 1.8 };
+        } else if (pu.kind === 'decoy') {
+          state.decoyTimer = 8;
+          state.decoy = {
+            x: p.x - p.facing * 30,
+            y: p.y,
+            bob: 0,
+          };
+          resolveWallCollisions(state.decoy, 10);
+          addParticles(pu.x, pu.y, '#d9a477', 14, 4);
+          state.weaponBanner = { text: 'DOBLE DE RIESGO 8S!', color: '#f0b878', life: 1.9 };
+        } else if (pu.kind === 'boxoffice') {
+          state.boxOfficeTimer = 15;
+          addParticles(pu.x, pu.y, '#ffd24a', 14, 4);
+          state.weaponBanner = { text: 'TAQUILLA X2 15S!', color: '#ffe885', life: 1.8 };
         }
       }
+    }
+
+    // Retirar enemigos marcados como muertos por cualquier fuente de daño
+    for (let i = state.enemies.length - 1; i >= 0; i--) {
+      if (state.enemies[i].dead) state.enemies.splice(i, 1);
     }
   }
 
@@ -2092,7 +2900,22 @@
       const nx = Math.cos(b.angle);
       const ny = Math.sin(b.angle);
 
-      if (b.style === 'plasma') {
+      if (b.style === 'missile') {
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.rotate(b.angle);
+        ctx.fillStyle = 'rgba(255, 138, 43, 0.45)';
+        ctx.fillRect(-14, -2, 7, 4);
+        ctx.fillStyle = '#ffd24a';
+        ctx.fillRect(-10, -1, 5, 2);
+        ctx.fillStyle = '#c9242b';
+        ctx.fillRect(-5, -3, 10, 6);
+        ctx.fillStyle = '#e8d8b5';
+        ctx.fillRect(2, -2, 4, 4);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(6, -1, 2, 2);
+        ctx.restore();
+      } else if (b.style === 'plasma') {
         ctx.fillStyle = 'rgba(46, 168, 217, 0.45)';
         ctx.fillRect(Math.round(bx - nx * 7) - 2, Math.round(by - ny * 7) - 2, 4, 4);
         ctx.fillStyle = '#2ea8d9';
@@ -2288,7 +3111,7 @@
     // Bajas con calavera pixel art 2x y películas recogidas con carrete
     const killsStr = String(state.kills);
     const killsW = measurePixelText(killsStr, 2);
-    const killsRight = HUD_BUTTONS.menu.x - 14;
+    const killsRight = HUD_BUTTONS.pause.x - 14;
     drawPixelText(killsStr, killsRight, 10, {
       scale: 2,
       align: 'right',
@@ -2317,6 +3140,7 @@
     ctx.drawImage(ICONS.movieReel, reelsRight - reelsW - 18, 9, 15, 15);
 
     // Botones HUD pixel art
+    drawHudIconButton(HUD_BUTTONS.pause, state.screen === 'paused' ? ICONS.play : ICONS.pause, state.screen === 'paused');
     drawHudIconButton(HUD_BUTTONS.menu, ICONS.menu, false);
     drawHudIconButton(HUD_BUTTONS.restart, ICONS.restart, false);
     drawHudIconButton(HUD_BUTTONS.mute, muted ? ICONS.soundOff : ICONS.soundOn, muted);
@@ -2328,16 +3152,35 @@
     if (state.geminiTimer > 0) activeBadges.push({ label: `GEMINI ${state.geminiTimer.toFixed(1)}S`, color: '#69ff6b' });
     if (state.horseTimer > 0) activeBadges.push({ label: `CABALLO ${state.horseTimer.toFixed(1)}S`, color: '#f0b878' });
     if (state.giantTimer > 0) activeBadges.push({ label: `GIGANTE ${state.giantTimer.toFixed(1)}S`, color: '#ff6b6b' });
+    if (state.magnetTimer > 0) activeBadges.push({ label: `IMAN ${state.magnetTimer.toFixed(1)}S`, color: '#ff8a8a' });
+    if (state.orbitTimer > 0) activeBadges.push({ label: `ORBIT ${state.orbitTimer.toFixed(1)}S`, color: '#ffd24a' });
+    if (state.turretTimer > 0) activeBadges.push({ label: `TORRETA ${state.turretTimer.toFixed(1)}S`, color: '#8ef0ff' });
+    if (state.homingTimer > 0) activeBadges.push({ label: `MISILES ${state.homingTimer.toFixed(1)}S`, color: '#ff8a2b' });
+    if (state.flameTimer > 0) activeBadges.push({ label: `FUEGO ${state.flameTimer.toFixed(1)}S`, color: '#ff8a2b' });
+    if (state.explosiveTimer > 0) activeBadges.push({ label: `EXPLOSIVO ${state.explosiveTimer.toFixed(1)}S`, color: '#ff9c2a' });
+    if (state.blackholeTimer > 0) activeBadges.push({ label: `AGUJERO ${state.blackholeTimer.toFixed(1)}S`, color: '#dd8cff' });
+    if (state.doubleTimer > 0) activeBadges.push({ label: `DOBLE ${state.doubleTimer.toFixed(1)}S`, color: '#ffe885' });
+    if (state.shieldHits > 0) activeBadges.push({ label: `ESCUDO x${state.shieldHits}`, color: '#8ef0ff' });
+    if (state.ghostTimer > 0) activeBadges.push({ label: `FANTASMA ${state.ghostTimer.toFixed(1)}S`, color: '#bff4ff' });
+    if (state.slowTimer > 0) activeBadges.push({ label: `SLOW ${state.slowTimer.toFixed(1)}S`, color: '#6fb6ff' });
+    if (state.decoyTimer > 0) activeBadges.push({ label: `DECOY ${state.decoyTimer.toFixed(1)}S`, color: '#f0b878' });
+    if (state.boxOfficeTimer > 0) activeBadges.push({ label: `TAQUILLA X2 ${state.boxOfficeTimer.toFixed(1)}S`, color: '#ffe885' });
     let badgeX = 10;
+    let badgeRow = 0;
     const badgeY = HUD_TOP_H + 8;
     for (const b of activeBadges) {
       const bw = measurePixelText(b.label, 1) + 10;
+      if (badgeX + bw > W - 8 && badgeX > 10) {
+        badgeX = 10;
+        badgeRow += 1;
+      }
+      const by = badgeY + badgeRow * 16;
       ctx.fillStyle = 'rgba(12, 7, 10, 0.85)';
-      ctx.fillRect(badgeX, badgeY, bw, 13);
+      ctx.fillRect(badgeX, by, bw, 13);
       ctx.fillStyle = b.color;
-      ctx.fillRect(badgeX, badgeY, bw, 1);
-      ctx.fillRect(badgeX, badgeY + 12, bw, 1);
-      drawPixelText(b.label, badgeX + 5, badgeY + 3, {
+      ctx.fillRect(badgeX, by, bw, 1);
+      ctx.fillRect(badgeX, by + 12, bw, 1);
+      drawPixelText(b.label, badgeX + 5, by + 3, {
         scale: 1,
         color: b.color,
         shadow: '#0c0506',
@@ -2413,9 +3256,22 @@
       freeze: { icon: ICONS.freeze, halo: 'rgba(110, 225, 255,', label: 'FREEZE', color: '#8ef0ff' },
       invis: { icon: ICONS.invis, halo: 'rgba(205, 130, 255,', label: 'INVIS', color: '#dd8cff' },
       gemini: { icon: ICONS.gemini, halo: 'rgba(105, 255, 107,', label: 'GEMINI', color: '#69ff6b' },
-      speed: { icon: ICONS.speed, halo: 'rgba(255, 210, 74,', label: 'SPEED+', color: '#ffd24a' },
       horse: { icon: ICONS.horse, halo: 'rgba(235, 165, 95,', label: 'CABALLO', color: '#f0b878' },
       giant: { icon: ICONS.giant, halo: 'rgba(255, 90, 90,', label: '2X', color: '#ff6b6b' },
+      magnet: { icon: ICONS.magnet, halo: 'rgba(255, 90, 90,', label: 'IMAN', color: '#ff8a8a' },
+      orbit: { icon: ICONS.orbit, halo: 'rgba(255, 210, 74,', label: 'ORBIT', color: '#ffd24a' },
+      turret: { icon: ICONS.turret, halo: 'rgba(110, 225, 255,', label: 'TORRETA', color: '#8ef0ff' },
+      homing: { icon: ICONS.homing, halo: 'rgba(255, 138, 43,', label: 'MISILES', color: '#ff8a2b' },
+      flame: { icon: ICONS.flame, halo: 'rgba(255, 138, 43,', label: 'FUEGO', color: '#ff8a2b' },
+      explosive: { icon: ICONS.explosive, halo: 'rgba(255, 156, 42,', label: 'EXPLOSIVO', color: '#ff9c2a' },
+      blackhole: { icon: ICONS.blackhole, halo: 'rgba(173, 78, 214,', label: 'AGUJERO', color: '#dd8cff' },
+      fireworks: { icon: ICONS.fireworks, halo: 'rgba(255, 210, 74,', label: 'FUEGOS', color: '#ffd24a' },
+      double: { icon: ICONS.double, halo: 'rgba(255, 232, 133,', label: 'DOBLE', color: '#ffe885' },
+      shield: { icon: ICONS.shield, halo: 'rgba(110, 225, 255,', label: 'ESCUDO', color: '#8ef0ff' },
+      ghost: { icon: ICONS.ghost, halo: 'rgba(150, 240, 255,', label: 'FANTASMA', color: '#bff4ff' },
+      slow: { icon: ICONS.slow, halo: 'rgba(90, 150, 255,', label: 'SLOW', color: '#6fb6ff' },
+      decoy: { icon: ICONS.decoy, halo: 'rgba(220, 170, 120,', label: 'DECOY', color: '#f0b878' },
+      boxoffice: { icon: ICONS.boxoffice, halo: 'rgba(255, 220, 90,', label: 'X2', color: '#ffe885' },
     };
 
     for (const pu of state.powerups) {
@@ -2444,6 +3300,176 @@
         shadowY: 1,
       });
     }
+  }
+
+  function drawBlasts() {
+    for (const bl of state.blasts) {
+      const t = 1 - Math.max(0, bl.life / bl.maxLife);
+      const r = bl.r * (0.45 + 0.55 * t);
+      const a = Math.max(0, bl.life / bl.maxLife);
+      ctx.fillStyle = `rgba(255, 156, 42, ${(a * 0.18).toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(Math.round(bl.x), Math.round(bl.y), r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = `rgba(255, 232, 133, ${(a * 0.8).toFixed(2)})`;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  }
+
+  function drawFireworks() {
+    for (const fw of state.fireworks) {
+      const ry = Math.round(fw.y - Math.max(0, fw.delay) * 300);
+      const rx = Math.round(fw.x);
+      ctx.fillStyle = 'rgba(255, 210, 74, 0.35)';
+      ctx.fillRect(rx - 1, ry, 2, 10);
+      ctx.fillStyle = '#ffd24a';
+      ctx.fillRect(rx - 2, ry - 4, 4, 4);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(rx - 1, ry - 3, 2, 2);
+    }
+  }
+
+  function drawFlame() {
+    if (state.flameTimer <= 0) return;
+    const p = state.player;
+    const aim = p.aimAngle || (p.facing > 0 ? 0 : Math.PI);
+    const ca = Math.cos(aim);
+    const sa = Math.sin(aim);
+    for (let i = 0; i < 14; i++) {
+      const t = i / 13;
+      const dist = 16 + t * 150;
+      const half = 4 + t * 46;
+      const steps = 1 + Math.floor(t * 3);
+      for (let k = -steps; k <= steps; k++) {
+        const off = (k / steps) * half + (Math.random() * 2 - 1) * 4;
+        const fx = Math.round(p.x + ca * dist - sa * off);
+        const fy = Math.round(p.y + sa * dist + ca * off);
+        const sz = 2 + Math.round((1 - t) * 3);
+        ctx.fillStyle = t < 0.3 ? '#fff7b2' : (t < 0.6 ? '#ffd24a' : '#ff7b1c');
+        ctx.globalAlpha = 0.55 + Math.random() * 0.35;
+        ctx.fillRect(fx, fy, sz, sz);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawBlackhole() {
+    const bh = state.blackhole;
+    if (!bh) return;
+    const bx = Math.round(bh.x);
+    const by = Math.round(bh.y);
+    const pulse = Math.sin(state.time * 8) * 3;
+    ctx.fillStyle = 'rgba(8, 3, 14, 0.82)';
+    ctx.beginPath();
+    ctx.arc(bx, by, 50 + pulse, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(173, 78, 214, 0.9)';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(221, 140, 255, 0.85)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(bx, by, 38 + pulse, 0, Math.PI * 2);
+    ctx.stroke();
+    for (let i = 0; i < 7; i++) {
+      const a = state.time * 3 + (Math.PI * 2 * i) / 7;
+      const rr = 20 + Math.sin(state.time * 6 + i) * 8;
+      ctx.fillStyle = i % 2 === 0 ? '#dd8cff' : '#ad4ed6';
+      ctx.fillRect(Math.round(bx + Math.cos(a) * rr) - 2, Math.round(by + Math.sin(a) * rr) - 2, 4, 4);
+    }
+  }
+
+  function drawOrbit() {
+    if (state.orbitTimer <= 0) return;
+    const p = state.player;
+    const orbCount = 4;
+    const orbRadius = 46;
+    for (let oi = 0; oi < orbCount; oi++) {
+      const oa = state.orbitAngle + (Math.PI * 2 * oi) / orbCount;
+      const ox = Math.round(p.x + Math.cos(oa) * orbRadius);
+      const oy = Math.round(p.y + Math.sin(oa) * orbRadius);
+      const spark = 0.35 + 0.35 * Math.sin(state.orbitAngle * 4 + oi);
+      ctx.fillStyle = `rgba(255, 210, 74, ${(0.18 + spark * 0.2).toFixed(2)})`;
+      ctx.fillRect(ox - 9, oy - 9, 18, 18);
+      ctx.drawImage(ICONS.orbit, ox - 8, oy - 8, 16, 16);
+    }
+  }
+
+  function drawTurret() {
+    if (!state.turret || state.turretTimer <= 0) return;
+    const tu = state.turret;
+    const tx = Math.round(tu.x);
+    const ty = Math.round(tu.y);
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+    ctx.fillRect(tx - 14, ty + 8, 28, 5);
+    ctx.fillStyle = `rgba(110, 225, 255, ${(0.12 + 0.08 * Math.sin(state.time * 8)).toFixed(2)})`;
+    ctx.fillRect(tx - 18, ty - 26, 36, 36);
+    ctx.drawImage(ICONS.turret, tx - 15, ty - 26, 30, 30);
+    if (tu.muzzle > 0) {
+      const mx = tx + Math.cos(tu.angle) * 17;
+      const my = ty - 11 + Math.sin(tu.angle) * 17;
+      ctx.fillStyle = '#8ef0ff';
+      ctx.fillRect(Math.round(mx) - 3, Math.round(my) - 3, 6, 6);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(Math.round(mx) - 1, Math.round(my) - 1, 3, 3);
+    }
+  }
+
+  function drawDecoy() {
+    if (!state.decoy || state.decoyTimer <= 0) return;
+    const d = state.decoy;
+    const dx = Math.round(d.x);
+    const dy = Math.round(d.y + Math.round(Math.sin(state.time * 5) * 2));
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+    ctx.fillRect(dx - 14, Math.round(d.y) + 8, 28, 5);
+    ctx.drawImage(ICONS.decoy, dx - 15, dy - 26, 30, 30);
+
+    // Anillo de cuenta atrás
+    const frac = Math.max(0, state.decoyTimer / 8);
+    ctx.strokeStyle = `rgba(255, 210, 74, ${(0.35 + 0.3 * Math.sin(state.time * 10)).toFixed(2)})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(dx, dy - 3, 20, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac);
+    ctx.stroke();
+  }
+
+  function drawShield() {
+    if (state.shieldHits <= 0) return;
+    const p = state.player;
+    const r = (state.giantTimer > 0 ? 34 : 23) + Math.sin(state.time * 9) * 1.5;
+    ctx.fillStyle = 'rgba(110, 225, 255, 0.13)';
+    ctx.beginPath();
+    ctx.arc(Math.round(p.x), Math.round(p.y), r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(142, 240, 255, 0.85)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(Math.round(p.x), Math.round(p.y), r - 3, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  function drawShockwave() {
+    const sw = state.shockwave;
+    if (!sw) return;
+    const t = 1 - Math.max(0, sw.life / sw.maxLife);
+    const r = 12 + t * sw.maxR;
+    const alpha = Math.max(0, sw.life / sw.maxLife);
+    ctx.fillStyle = `rgba(255, 250, 210, ${(alpha * 0.16).toFixed(2)})`;
+    ctx.beginPath();
+    ctx.arc(Math.round(sw.x), Math.round(sw.y), r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = `rgba(255, 247, 178, ${(alpha * 0.85).toFixed(2)})`;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.strokeStyle = `rgba(255, 255, 255, ${(alpha * 0.9).toFixed(2)})`;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(Math.round(sw.x), Math.round(sw.y), Math.max(1, r - 4), 0, Math.PI * 2);
+    ctx.stroke();
   }
 
   function drawMinimap() {
@@ -2481,9 +3507,22 @@
       freeze: '#8ef0ff',
       invis: '#dd8cff',
       gemini: '#69ff6b',
-      speed: '#ffd24a',
       horse: '#f0b878',
       giant: '#ff6b6b',
+      magnet: '#ff8a8a',
+      orbit: '#ffd24a',
+      turret: '#8ef0ff',
+      homing: '#ff8a2b',
+      flame: '#ff8a2b',
+      explosive: '#ff9c2a',
+      blackhole: '#dd8cff',
+      fireworks: '#ffd24a',
+      double: '#ffe885',
+      shield: '#8ef0ff',
+      ghost: '#bff4ff',
+      slow: '#6fb6ff',
+      decoy: '#f0b878',
+      boxoffice: '#ffe885',
     };
     for (const pu of state.powerups) {
       ctx.fillStyle = puColors[pu.kind] || '#ffffff';
@@ -2660,6 +3699,45 @@
     });
   }
 
+  function drawPauseOverlay() {
+    ctx.fillStyle = 'rgba(10, 4, 5, 0.72)';
+    ctx.fillRect(0, 0, W, H);
+
+    const bw = Math.min(340, W - 40);
+    const bh = 160;
+    const bx = Math.round((W - bw) / 2);
+    const by = Math.round((H - bh) / 2);
+
+    ctx.fillStyle = '#180e10';
+    ctx.fillRect(bx, by, bw, bh);
+    ctx.fillStyle = '#6b282c';
+    ctx.fillRect(bx, by, bw, 3);
+    ctx.fillRect(bx, by + bh - 3, bw, 3);
+    ctx.fillRect(bx, by, 3, bh);
+    ctx.fillRect(bx + bw - 3, by, 3, bh);
+
+    drawPixelText('PAUSA', W / 2, by + 22, {
+      scale: 4,
+      align: 'center',
+      color: '#ffe885',
+      outline: '#140608',
+      shadow: '#080203',
+      shadowX: 3,
+      shadowY: 3,
+    });
+
+    drawPixelButton(PAUSE_RESUME_BTN, 'primary');
+
+    drawPixelText('P / ENTER: CONTINUAR', W / 2, by + bh - 22, {
+      scale: 1,
+      align: 'center',
+      color: '#b8a694',
+      shadow: '#0e0506',
+      shadowX: 1,
+      shadowY: 1,
+    });
+  }
+
   function drawGameOver() {
     ctx.fillStyle = 'rgba(10, 4, 5, 0.78)';
     ctx.fillRect(0, 0, W, H);
@@ -2797,6 +3875,17 @@
           ctx.lineWidth = 1;
           ctx.strokeRect(Math.round(e.x - 16) + 0.5, Math.round(e.y - 19) + 0.5, 31, 37);
         }
+        if (e.stun > 0) {
+          const spin = state.time * 8;
+          for (let s = 0; s < 3; s++) {
+            const a = spin + (Math.PI * 2 * s) / 3;
+            const sx = Math.round(e.x + Math.cos(a) * 14);
+            const sy = Math.round(e.y - 22 + Math.sin(a) * 4);
+            ctx.fillStyle = s % 2 === 0 ? '#ffd24a' : '#fff7b2';
+            ctx.fillRect(sx - 2, sy, 4, 2);
+            ctx.fillRect(sx, sy - 2, 2, 6);
+          }
+        }
       } else if (item.type === 'twin') {
         const tw = item.ref;
         ctx.fillStyle = 'rgba(105, 255, 107, 0.24)';
@@ -2813,6 +3902,7 @@
           const heroScale = state.giantTimer > 0 ? HERO_SCALE * 2 : HERO_SCALE;
           ctx.save();
           if (state.invisTimer > 0) ctx.globalAlpha = 0.35;
+          else if (state.ghostTimer > 0) ctx.globalAlpha = 0.55;
           if (state.horseTimer > 0) {
             const horseScale = state.giantTimer > 0 ? 2.6 : 1.7;
             const horseFrame = p.moving ? Math.floor(p.walkAnim) : 0;
@@ -2832,7 +3922,41 @@
     }
 
     drawBullets();
+    drawBlasts();
+    drawFireworks();
+    drawBlackhole();
+    drawFlame();
+    drawTurret();
+    drawDecoy();
+    drawOrbit();
+    drawShield();
+    drawShockwave();
+
+    // Onda expansiva roja al morir
+    if (state.deathRing) {
+      const dr = state.deathRing;
+      const prog = 1 - dr.life / dr.maxLife;
+      const r = Math.round(12 + prog * dr.maxR);
+      const alpha = Math.max(0, (1 - prog) * 0.9);
+      ctx.strokeStyle = `rgba(255, 55, 45, ${alpha.toFixed(2)})`;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(Math.round(dr.x), Math.round(dr.y), r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = `rgba(255, 220, 120, ${(alpha * 0.7).toFixed(2)})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(Math.round(dr.x), Math.round(dr.y), Math.max(4, r - 6), 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
     ctx.restore();
+
+    // Tinte azul de cámara lenta
+    if (state.slowTimer > 0) {
+      ctx.fillStyle = `rgba(70, 120, 255, ${(0.1 + 0.03 * Math.sin(state.time * 6)).toFixed(2)})`;
+      ctx.fillRect(0, 0, W, H);
+    }
 
     // Destello nuclear en pantalla completa
     if (state.nukeFlash > 0) {
@@ -2841,11 +3965,20 @@
       ctx.fillRect(0, 0, W, H);
     }
 
+    // Destello rojo dramático al morir
+    if (state.deathFlash > 0) {
+      const alpha = Math.min(0.7, (state.deathFlash / 0.65) * 0.7);
+      ctx.fillStyle = `rgba(220, 25, 25, ${alpha.toFixed(2)})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+
     drawTouchStick();
     drawMinimap();
     drawHud();
 
-    if (state.screen === 'gameOver') {
+    if (state.screen === 'paused') {
+      drawPauseOverlay();
+    } else if (state.screen === 'gameOver') {
       drawGameOver();
     }
   }
